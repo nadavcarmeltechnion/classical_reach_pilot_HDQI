@@ -1,0 +1,10 @@
+{"method": "mpo", "A": 1, "beta": 1.0, "n": 81, "chi": 64, "t_total": 16.167179981000118, "peak_MB": 72.515625}
+{"method": "mpo", "A": 2, "beta": 1.0, "n": 144, "chi": 64, "t_total": 42.45615117399984, "peak_MB": 86.91015625}
+{"method": "mpo", "A": 3, "beta": 1.0, "n": 225, "chi": 64, "t_total": 80.20979031399975, "peak_MB": 105.93359375}
+{"method": "mpo", "A": 4, "beta": 1.0, "n": 324, "chi": 64, "t_total": 127.19767139499982, "peak_MB": 122.79296875}
+{"method": "mpo", "A": 5, "beta": 1.0, "n": 441, "chi": 64, "t_total": 198.48302656999977, "peak_MB": 151.5234375}
+{"method": "mpo", "A": 6, "beta": 1.0, "n": 576, "chi": 64, "t_total": 268.15487398799996, "peak_MB": 172.140625}
+{"method": "mpo", "A": 7, "beta": 1.0, "n": 729, "chi": 64, "t_total": 360.20177408400014, "peak_MB": 199.6953125}
+{"method": "mpo", "A": 8, "beta": 1.0, "n": 900, "chi": 64, "t_total": 489.34129927000004, "peak_MB": 222.30078125}
+{"method": "mpo", "A": 10, "beta": 1.0, "n": 1296, "chi": 64, "t_total": 810.356047837, "peak_MB": 289.37890625}
+{"method":"mpo","A":13,"beta":1.0,"t_total":null,"timeout":true}

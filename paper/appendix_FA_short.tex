@@ -1,0 +1,64 @@
+\appendix
+\makeatletter
+\@ifundefined{proposition}{\newtheorem{proposition}{Proposition}}{}
+\makeatother
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figs/fig_FA_short.pdf}
+\caption{(a) The $F(A=3)$ lattice: $n=N^2=225$ qubits on an $N\times N$ grid with $N=15$. Black dots are the qubits on which $H$ acts, gray dots are idle qubits. Blue paths are the arches of blocks 0 to 3, red segments are the bridges, and green segments are the bars.
+(b) Measured average sign $\langle s\rangle$ of world-line QMC against $\beta J$ for $n=225$ and $324$, with one-standard-error bars. Each curve ends at the largest $\beta J$ at which, within a 1 hour run, the measured sign exceeds twice its error bar.
+(c) Sign rate per bar, $\gamma=-\ln\langle s\rangle/n_b$, from exact diagonalization of one bar with $J'=0.7J$ (circles); it grows as $\gamma\propto \beta^4$ at small $\beta$ and as $\gamma\propto \beta$ at large $\beta$ (dashed). (d) Measured wall time for set-up plus $10^3$ samples on one core, at $\beta J=1$ (filled) and $\beta J=0.3$ (open), with arrows marking runs stopped at the time cap (dotted line). The exact pilot state samples $p(x)$ exactly, QMC runs until $N_{\rm cfg}\langle s\rangle^2\ge10^3$, and MPO purification at fixed bond dimension omits the bars and does not reach the accuracy of the other two.}\label{fig:FA}
+\end{figure*}
+
+\section{Bit-string sampling of a local family in every computational frame}
+\label{app:FA}
+
+In this appendix we construct a local Hamiltonian $H$ on $n$ qubits and hide it under a local Clifford unitary $U$ that
+sends every computational basis state to a computational basis state times a phase. We then show that the sampler of Sec.~\ref{sec:res-records}, given only the
+Pauli strings and couplings of $UHU^\dagger$, draws bit strings within total variation distance $\varepsilon$ of the
+Gibbs distribution at a cost polynomial in $n$, $\beta$ and $\ln(1/\varepsilon)$. In the same frames, the sign of
+world-line quantum Monte Carlo (QMC) decays exponentially in $n$, at a rate that grows with $\beta$. Given $U$, each piece of $H$ can be sampled alone; we consider samplers given only the Pauli list which are unaware of the structure of $H$.
+
+The Hamiltonian we construct is shown in Fig.~\ref{fig:FA} and is made of three types of interaction, which we call a \textit{bridge} $H_{br}$ (red lines in the figure), an \textit{arch} $H_{arch}$ (blue lines in the figure), and a \textit{bar} $H_{br}$ (green lines in the figure). The \textit{bars} alone cause a sign problem for QMC samplers, while the \textit{arches} and \textit{bridges} make the problem harder for other samplers, although we make no complexity-hardness claims for other samplers. We consider a square grid of sites with side length $3(A+2)$, with $n=9(A+2)^2$ terms in total. The grid is divided into four blocks of arches and bridges and one inner block of bars; see Fig.~\ref{fig:FA}(a). The bridge term, acting on sites $g$, $b$ and $b'$, is defined as
+\begin{equation}
+  H_{\mathrm{br}}=-J_b\,(X_gZ_b+X_gZ_{b'}),
+  \label{eq:FA-bridge}
+\end{equation}
+with some real coefficient $J_b$. The arch term $H_{arch,j}$ acts on the list of sites connected by a blue line, $v_0,\dots,v_L$, where $L=4j+3$ and $j=0$ for the innermost arch, and takes the form
+\begin{align}
+  H_{\mathrm{arch},j}=&-J_{j,0}X_{v_0}X_{v_1}-J_{j,1}Z_{v_0}Z_{v_1}X_{v_2}\nonumber\\
+  &-\sum_{i=2}^{L-2}J_{j,i}X_{v_{i-1}}Z_{v_i}X_{v_{i+1}}\nonumber\\
+  &-J_{j,L-1}X_{v_{L-2}}Z_{v_{L-1}}Z_{v_L}-J_{j,L}X_{v_{L-1}}X_{v_L},
+  \label{eq:FA-arch}
+\end{align}
+with couplings $J_{j,i}>0$. Blocks 1, 2 and 3 are the images of block 0 under rotations of the grid by $90^\circ$, $180^\circ$ and $270^\circ$. The central $h\times h$ square holds $n_b=h\lfloor h/5\rfloor$ bars, each a row of five sites $a,p,t,q,r$, with
+\begin{equation}
+  H_{\mathrm{bar}}=J\,(X_a+Z_aX_p+Z_aZ_pX_t)+J'\,(Z_aX_q+Z_aX_r),
+  \label{eq:FA-bar}
+\end{equation}
+and $J,J'>0$. Overall, there are $m=4(2A^2+6A+2)+5n_b$ terms in the Hamiltonian, with $n_b=\Theta(n)$.
+
+Every $U\in\mathcal U$ maps each Pauli string to a Pauli string up to a sign, $UP_iU^\dagger=\pm P'_i$, so
+$UHU^\dagger$ has the same number of terms as $H$. Conjugation preserves products and commutation relations, so
+$UHU^\dagger$ has the same anticommutation graph as $H$. Since $U$ maps basis states to basis states, it maps diagonal
+operators to diagonal operators, so a product of terms of $UHU^\dagger$ is diagonal, or proportional to $I$, exactly
+when the corresponding product of terms of $H$ is. Hence $UHU^\dagger$ and $H$ have the same space $\mathcal C_X$, the
+same number of its elements $N$, and the same distance $d$, and the sampler of Sec.~\ref{sec:res-records} runs on
+$UHU^\dagger$ at the same cost as on $H$.
+
+Every arch and bridge term commutes with all other terms, while within a bar $X_a$ anticommutes with the other four terms and $Z_aX_p$ with $Z_aZ_pX_t$, so the anticommutation graph of $H$ splits into isolated vertices and one five-vertex component per bar. Only the bridges give products of terms with no $X$ part, $X_gZ_b\,X_gZ_{b'}=Z_bZ_{b'}$, one for each of the four blocks. Each bridge contributes either none or both of its terms, so $N=2^4=16$ and $w_X=8$. Since none of these products is proportional to $I$, the code distance is $d=\infty$. Since $d=\infty$, no code condition caps $\beta$, any $\beta$ can be reached with a system of any size $n$.
+
+World-line QMC in the computational basis samples configurations of
+$Z_\beta=\mathrm{Tr}\,e^{-\beta H}$ with weights $|w|$ and reweights them by the sign of $w$, so its cost grows as
+$\langle s\rangle^{-2}$, where $\langle s\rangle=Z_\beta/Z_{\rm abs}$ and $Z_{\rm abs}$ is the same partition function with the signs of all weights removed. A frame change $U$ permutes the matrix elements and multiplies them by phases, so $\langle s\rangle$ is the same for $UHU^\dagger$ as for $H$. Because the arch and bridge terms commute with all other terms, they contribute the same factor to $Z_\beta$ and $Z_{\rm abs}$, and only the bars reduce the sign, giving $\langle s\rangle=e^{-n_b\gamma(\beta)}$ with
+\begin{equation}
+  \gamma(\beta)=-\ln\frac{\mathrm{Tr}\,e^{-\beta H_{\rm bar}}}{\prod_{i=1}^{5}2\cosh(\beta|c_i|)},
+  \label{eq:FA-sign}
+\end{equation}
+where the product runs over the five couplings of a bar. We compute $\gamma$ by exact diagonalization of the
+five-qubit bar, see Fig.~\ref{fig:FA} (c); fits give $\gamma\propto\beta^{4}$ at small $\beta$ and
+$\gamma\propto\beta$ at large $\beta$, for $J'=0.7J$. QMC therefore needs $e^{2n_b\gamma(\beta)}$ configurations, with $n_b=\Theta(n)$. This is exponential in $n$ at every $\beta>0$.
+
+Run with the bars, the exact MPO of $e^{-\beta\hat H/2}$ did not complete within $1000$\,s and $7.5$\,GB of memory, already at $n=225$. Run without the bars, at bond dimension $\chi=64$, it samples a distribution whose error with respect to $p$ remains large, and it is still slower than our pilot-state sampler at every $n$, see Fig.~\ref{fig:FA}(d).
+
+To summerize, construct a local Hamiltonian family $F(A)$ on $n=9(A+2)^2$ qubits, built from commuting arch and bridge terms and from bars of five anticommuting terms, and hide it under a Clifford frame change $U$ that preserves the anticommutation graph, the label space $\mathcal C_X$ with $N=16$, and the code distance $d=\infty$. Because the bars are anticommutation components of five terms and $d=\infty$, our sampler prepares the exact pilot state $e^{-\beta\hat H/2}\ket{\vec0}$ and draws bit strings from the Gibbs distribution of $UHU^\dagger$ at a cost polynomial in $n$ and independent of $\beta$. In the same frames the QMC sign decays as $\langle s\rangle=e^{-n_b\gamma(\beta)}$, with $n_b=\Theta(n)$, so QMC needs a number of configurations exponential in $n$; MPO purification could not handle the bars within our resources, and without them it was both less accurate and slower than our sampler.
