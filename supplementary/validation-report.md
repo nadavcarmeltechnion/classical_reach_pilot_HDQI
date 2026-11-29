@@ -44,9 +44,11 @@ APP process record (`validate-publication --stage full`, protocol 1.1.0), 2026-1
 **Reader-agent usability**
 - `supplementary/paper-agent-test.md`: a fresh agent session, started in a snapshot of this repository, answered six reader questions from repository files only. It identified the ground truth, traced the $d>2\ell+\kappa$ condition and the $d=\infty$ case through Secs. IV B and V A, ran both claim checkers (17/17 and 8/8), and regenerated Figs. 1 and 5 pixel-identically.
 
+**Paper update after the agent test (2026-11-29).** The authors corrected `paper/appendix_FA_short.tex`: the arch length ($L=4j+7$), $H_{\rm bar}$, "qubits in total", "The frame change $U$", "To summarize, we construct", $e^{-\beta H/2}$ for the MPO run, and "within its time cap" in the caption of Fig. 5(b). The staged paper was recompiled (15 pages, pixel-identical page by page to the authors' build); no code, data or documentation depends on these sentences.
+
 ## Issues needing changes
 
-None open in the repository. Fixed after the agent test: the `n` field note in `data/README.md`, "its figures" in `AGENTS.md` and `README.md`, Fig. 5 in the README quick start, and the evidence-level line of the quick claim checks. Remarks on the paper's text (appendix typos, the symbol $N$ used twice, the QMC time cap in the caption of Fig. 5(b)) were passed to the authors; the paper is staged as written.
+None open in the repository. Fixed after the agent test: the `n` field note in `data/README.md`, "its figures" in `AGENTS.md` and `README.md`, Fig. 5 in the README quick start, and the evidence-level line of the quick claim checks. Remarks on the paper's text were passed to the authors; the corrections they made are listed above, and the paper is staged as written.
 
 ## Manual verification needed
 
