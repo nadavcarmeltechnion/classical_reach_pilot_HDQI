@@ -10,7 +10,7 @@ Source of truth for how each figure and table of the paper (`paper/main.tex`) is
 | Fig. 2 (`fig:source`) | `paper/figs/generator_ladder.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. The PDF in `paper/figs/` is the artifact. |
 | Fig. 3 (`fig:strings`) | `paper/figs/string_regimes.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. |
 | Fig. 4 (`fig:blocks`) | `paper/figs/fig4_blocks.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. |
-| Fig. 5 (`fig:FA`, Appendix A) | `paper/figs/fig_FA_short.pdf` | `fig05_family_FA.py` | `family_FA/` (model), `data/family_FA/*.jsonl` (measured QMC signs and wall times) | `generated/fig05_family_FA.pdf`, `.png` | `reproduced` | Identical to the paper figure at 600 dpi except the position of the panel-(d) label "wall time (s)", which sits about 4 pt farther from the axis (about 2 s; Matplotlib mathtext, no LaTeX needed). Panels (a) and (c) are computed by the script; (b) and (d) plot measured data, whose production is described in `family_FA/README.md`. |
+| Fig. 5 (`fig:FA`, Appendix A) | `paper/figs/fig_FA_short.pdf` | `fig05_family_FA.py` | `family_FA/` (model), `data/family_FA/*.jsonl` (measured QMC signs and wall times) | `generated/fig05_family_FA.pdf`, `.png` | `reproduced` | Pixel-identical to the paper figure at 600 dpi (about 2 s; Matplotlib mathtext, no LaTeX needed). Panels (a) and (c) are computed by the script; (b) and (d) plot measured data, whose production is described in `family_FA/README.md`. |
 | Table I (`tab:task-method-small`) | typeset in `paper/main.tex` | none | — | — | `manual-only` | Typeset table; each cell is derived in Sec. V of the paper. |
 
 ## Files

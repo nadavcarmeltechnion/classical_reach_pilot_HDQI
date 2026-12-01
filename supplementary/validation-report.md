@@ -1,6 +1,6 @@
 # Publication validation (stage: full)
 
-APP process record (`validate-publication --stage full`, protocol 1.1.0), 2026-12-01 (revalidation after the authors added Appendices B and C, removed the MPO comparison from Appendix A and Fig. 5(d), and updated `main.tex`). Effective root: this repository. Not part of the paper's science.
+APP process record (`validate-publication --stage full`, protocol 1.1.0), 2026-12-01 (revalidation of the authors' final text: Appendices B and C added, the MPO comparison removed from Appendix A and Fig. 5(d), and a Data availability statement citing this repository and the APP paper). Effective root: this repository. Not part of the paper's science.
 
 ## Passed
 
@@ -21,14 +21,14 @@ APP process record (`validate-publication --stage full`, protocol 1.1.0), 2026-1
 | `.venv/bin/python code/figure-reproduction/fig01_frontier.py` | passed, about 10–15 s; output pixel-identical to `paper/figs/frontier_wide_corr_optF.pdf` at 600 dpi |
 | `.venv/bin/python code/figure-reproduction/fig01_frontier.py --notex` | passed (fonts differ, as documented) |
 | `.venv/bin/python code/figure-reproduction/fig01_check_data.py` | passed, 17/17 `[ok]`, 2 min 52 s |
-| `.venv/bin/python code/figure-reproduction/fig05_family_FA.py` | passed, about 2 s; output identical to `paper/figs/fig_FA_short.pdf` at 600 dpi except the panel-(d) y-label, about 4 pt farther from the axis (documented in the figure map) |
+| `.venv/bin/python code/figure-reproduction/fig05_family_FA.py` | passed, about 2 s; output pixel-identical to `paper/figs/fig_FA_short.pdf` at 600 dpi |
 | `.venv/bin/python code/figure-reproduction/fig05_check_claims.py` | passed, 8/8 `[ok]`, about 50 s |
 | `cd paper && latexmk -pdf main.tex` | passed, 17 pages, no undefined references (TeX Live 2023) |
 | shell code blocks of `README.md` and `environment/README.md` | parse (`bash -n`) |
 
 **Paper source**
-- `paper/main.tex` and the three appendix files are the authors' manuscript of 2026-12-01 with every LaTeX comment removed (only line-end `%` characters after four `\caption{\label{...}` lines remain, with no text). `paper/bibliography.bib` holds the 47 cited entries. The compiled PDF is pixel-identical, page by page (17/17), to the PDF compiled from the authors' own files, and the bibliography output (`.bbl`) is identical.
-- The paper contains no URL of this repository; this is neutral under the validation criteria.
+- `paper/main.tex` and the three appendix files are the authors' manuscript of 2026-12-01 with every LaTeX comment removed (only line-end `%` characters after four `\caption{\label{...}` lines remain, with no text). `paper/bibliography.bib` holds the 49 cited entries. The compiled PDF is pixel-identical, page by page (17/17), to the PDF compiled from the authors' own files, and the bibliography output (`.bbl`) is identical.
+- The Data availability statement cites this repository at its release URL, `https://github.com/nadavcarmeltechnion/classical_reach_pilot_HDQI/releases/tag/v1.0.0` (`carmel2026repo`), and the protocol paper (`lu2026agentic`). The URL resolves only after the public release of `v1.0.0`.
 
 **Factual consistency (`AGENTS.md`, `README.md`, the folder READMEs against `paper/main.tex`)**
 - Title, authors and affiliation match the paper. The citation block is identical in `AGENTS.md` and `README.md`.
@@ -42,18 +42,13 @@ APP process record (`validate-publication --stage full`, protocol 1.1.0), 2026-1
 - No draft text, editorial notes or review correspondence: all LaTeX comments and the uncited bibliography entries of the working files were left out; docstrings of the Fig. 5 code that referred to internal working files were rewritten in the paper's terms.
 
 **Reader-agent usability**
-- `supplementary/paper-agent-test.md`: a fresh agent session, started in a snapshot of this repository, answered six reader questions from repository files only. It identified the ground truth, traced the $d>2\ell+\kappa$ condition and the $d=\infty$ case through Secs. IV B and V A, ran both claim checkers (17/17 and 8/8), and regenerated Figs. 1 and 5 pixel-identically.
+- `supplementary/paper-agent-test.md` (2026-12-01): a fresh agent session, started in a snapshot of this repository, answered seven reader questions from repository files only, including one on Appendices B and C. It identified the ground truth, traced the $d>2\ell+\kappa$ condition and the $d=\infty$ case through Secs. IV B and V A, ran both claim checkers (17/17 and 8/8), regenerated Fig. 1 pixel-identically, found the Fig. 5(d) label offset fixed after the test, and rebuilt the paper (17 pages, text identical to `paper/main.pdf`).
 
-**Paper update after the agent test (2026-11-29).** The authors corrected `paper/appendix_FA_short.tex`: the arch length ($L=4j+7$), $H_{\rm bar}$, "qubits in total", "The frame change $U$", "To summarize, we construct", $e^{-\beta H/2}$ for the MPO run, and "within its time cap" in the caption of Fig. 5(b). The staged paper was recompiled (15 pages, pixel-identical page by page to the authors' build); no code, data or documentation depends on these sentences.
-
-**Revision of 2026-12-01.** Appendices B (`app:list-decoder`) and C (`app:split`) and the new paragraphs of Sec. V A (Eqs. (res-degree), (res-split), (res-reach-asym)) were added; the MPO comparison was removed from Appendix A and Fig. 5(d), and with it `family_FA/mpo.py`, `family_FA/mpo_tv.py` and `data/family_FA/bench3B.jsonl`, `bench3C.jsonl`, `mpo_tv.jsonl`. `fig05_check_claims.py` passes 8/8. `supplementary/paper-agent-test.md` records the test of 2026-11-29, before this revision; its answers on the MPO run refer to material no longer in the paper.
+**Revision of 2026-12-01.** Appendices B (`app:list-decoder`) and C (`app:split`) and the new paragraphs of Sec. V A (Eqs. (res-degree), (res-split), (res-reach-asym)) were added; the MPO comparison was removed from Appendix A and Fig. 5(d), and with it `family_FA/mpo.py`, `family_FA/mpo_tv.py` and `data/family_FA/bench3B.jsonl`, `bench3C.jsonl`, `mpo_tv.jsonl`. `fig05_check_claims.py` passes 8/8. `supplementary/paper-agent-test.md` records the test rerun on the final text.
 
 ## Issues needing changes
 
-- `paper/main.tex` contains six passages set in `\textcolor{red}` (Introduction; caption and column header of Table I; Sec. IV; two in Sec. VII), all on the ordinary versus the list decoder, which render red in `main.pdf`. They are staged as written; the authors should decide whether the color stays before release.
-- The panel-(d) y-label of the regenerated Fig. 5 is about 4 pt farther from the axis than in the paper's figure; the authors' updated figure script would close this.
-
-Otherwise none open in the repository. Fixed after the agent test: the `n` field note in `data/README.md`, "its figures" in `AGENTS.md` and `README.md`, Fig. 5 in the README quick start, and the evidence-level line of the quick claim checks. Remarks on the paper's text were passed to the authors; the corrections they made are listed above, and the paper is staged as written.
+None open in the repository. Fixed after the agent test of 2026-12-01: the Fig. 5(d) label padding (`labelpad=-1`, now pixel-identical), the page count in `environment/README.md`, $\rho_{\mathcal P_\ell}$ and the qualifiers of Appendix C in `AGENTS.md`, the `n` field note in `data/README.md`, and where the run scripts' output must go in `family_FA/README.md`. Two remarks on the paper's text (the cost statement in the opening paragraph of Appendix A; $N$ used for the grid side and for the number of diagonal products) were passed to the authors; the paper is staged as written.
 
 ## Manual verification needed
 
@@ -64,7 +59,7 @@ Otherwise none open in the repository. Fixed after the agent test: the `n` field
 ## Public-release blockers
 
 - Author approval by both authors (Nadav Carmel, Netanel H. Lindner) of this candidate, recorded at release time.
-- The public release itself (tag, GitHub Release, `APP_PUBLICATION.json` manifest) is not yet made; the repository is private.
+- The public release itself (tag `v1.0.0`, GitHub Release, `APP_PUBLICATION.json` manifest) is not yet made; the repository is private, so the release URL cited in the paper does not resolve yet.
 
 ## Sandbox-only deferrals
 

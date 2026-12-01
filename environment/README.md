@@ -45,4 +45,4 @@ Run Python with the runner prefix:
 | `.venv/bin/python code/figure-reproduction/fig01_check_data.py` | repository root | passed | 17/17, about 2–3 minutes |
 | `.venv/bin/python code/figure-reproduction/fig05_family_FA.py` | repository root | passed | about 2 s; pixel-identical to `paper/figs/fig_FA_short.pdf` at 600 dpi |
 | `.venv/bin/python code/figure-reproduction/fig05_check_claims.py` | repository root | passed | 8/8, about 1 minute |
-| `cd paper && latexmk -pdf main.tex` | `paper/` | passed | 15 pages, TeX Live 2023 |
+| `cd paper && latexmk -pdf main.tex` | `paper/` | passed | 17 pages, TeX Live 2023 |

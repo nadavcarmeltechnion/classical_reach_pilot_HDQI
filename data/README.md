@@ -21,7 +21,7 @@ How it was produced: by the authors' Fig. 1 code, from the definitions in the Fi
 
 ## `family_FA/`
 
-Measured data of Fig. 5 (the appendix on $F(A)$), one JSON object per line, written by `code/figure-reproduction/family_FA/bench2.py`; how each file was made is in `code/figure-reproduction/family_FA/README.md`. Fields: `method` (`exact`, `qmc`), `A`, `beta` ($\beta J$), `n` (absent on a few runs that hit their cap; $n=9(A+2)^2$), `t_total` (wall time of set-up plus $10^3$ samples in seconds; `null` if the run hit its cap).
+Measured data of Fig. 5 (the appendix on $F(A)$), one JSON object per line, written by `code/figure-reproduction/family_FA/bench2.py`; how each file was made is in `code/figure-reproduction/family_FA/README.md`. Fields: `method` (`exact`, `qmc`), `A`, `beta` ($\beta J$), `n` ($n=9(A+2)^2$), `t_total` (wall time of set-up plus $10^3$ samples in seconds; `null` if the run hit its cap).
 
 | File | Content | Panel |
 |---|---|---|

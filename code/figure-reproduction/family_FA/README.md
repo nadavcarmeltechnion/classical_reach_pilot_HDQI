@@ -19,7 +19,7 @@ Modules imported by `../fig05_family_FA.py` and `../fig05_check_claims.py`, and 
 
 ## How the data in `data/family_FA/` were produced
 
-All runs use the frame $U$ (`dress.build`), one process per run on one core of a 2-core, 7.5 GB machine. Run the scripts inside this folder; they append JSON lines to files in the working directory.
+All runs use the frame $U$ (`dress.build`), one process per run on one core of a 2-core, 7.5 GB machine. Run the scripts inside this folder; they append JSON lines to files in the working directory, which must be moved to `data/family_FA/` for `fig05_family_FA.py` and `fig05_check_claims.py` to read them.
 
 | File | Panel | Command |
 |---|---|---|
