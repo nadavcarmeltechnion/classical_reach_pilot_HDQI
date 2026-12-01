@@ -15,7 +15,7 @@
 
 In this appendix we construct a local Hamiltonian $H$ on $n$ qubits and hide it under a local Clifford unitary $U$ that
 sends every computational basis state to a computational basis state times a phase. We then show that the sampler of Sec.~\ref{sec:res-records}, given only the
-Pauli strings and couplings of $UHU^\dagger$, draws bit strings from the Gibbs distribution at a cost polynomial in $n$, $\beta$ and $\ln(1/\varepsilon)$. In the same frames, the sign of
+Pauli strings and couplings of $UHU^\dagger$, draws bit strings from the Gibbs distribution at a cost polynomial in $n$ and independent of $\beta$. In the same frames, the sign of
 world-line quantum Monte Carlo (QMC) decays exponentially in $n$, at a rate that grows with $\beta$. Given $U$, each piece of $H$ can be sampled alone; we consider samplers given only the Pauli list which are unaware of the structure of $H$.
 
 The Hamiltonian we construct is shown in Fig.~\ref{fig:FA} (a) and is made of three types of interaction, which we call a \textit{bridge} $H_{br}$ (red lines in the figure), an \textit{arch} $H_{arch}$ (blue lines in the figure), and a \textit{bar} $H_{\rm bar}$ (green lines in the figure). The \textit{bars} alone cause a sign problem for QMC samplers, while the \textit{arches} and \textit{bridges} make the problem harder for other samplers, although we make no complexity-hardness claims for other samplers. We consider a square grid of sites with side length $3(A+2)$, with $n=9(A+2)^2$ qubits in total. The grid is divided into four blocks of arches and bridges and one inner block of bars; see Fig.~\ref{fig:FA}(a). The bridge term, acting on sites $g$, $b$ and $b'$, is defined as
