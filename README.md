@@ -4,7 +4,7 @@ Nadav Carmel and Netanel H. Lindner — Department of Physics, Technion – Isra
 
 On the register of its pilot state, a Pauli Hamiltonian $H$ acts as an $m$-term Pauli operator $\hat H$, and the pilot state of Hamiltonian decoded quantum interferometry (HDQI) is $\mathcal P_\ell(\hat H)\lvert\vec 0\rangle$. When this pilot state has a classical description, such as a matrix product state, expectation values, reduced density matrices, short-time thermal correlators and bit-string samples of HDQI's output follow classically under stated conditions on the code distance $d$; the paper compares these conditions with HDQI's and finds a class of Hamiltonians whose pilot state has bond dimension $\ell+1$.
 
-The paper is `paper/main.tex` with its appendix `paper/appendix_FA_short.tex` (compiled: `paper/main.pdf`).
+The paper is `paper/main.tex` with its appendices `paper/appendix_FA_short.tex`, `paper/appendix_list_decoder.tex` and `paper/appendix_split.tex` (compiled: `paper/main.pdf`).
 
 ## Talk to this paper
 

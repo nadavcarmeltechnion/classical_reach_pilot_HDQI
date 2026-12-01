@@ -14,9 +14,7 @@ Modules imported by `../fig05_family_FA.py` and `../fig05_check_claims.py`, and 
 
 - `ours.py` — the sampler of Sec. V B for $d=\infty$, from the Pauli list of $UHU^\dagger$ only: the exact pilot state $e^{-\beta\hat H/2}\lvert\vec 0\rangle$, one anticommutation component at a time.
 - `qmc.py` — world-line QMC in the computational basis, from the Pauli list only.
-- `mpo.py` — MPO purification of $e^{-\beta H/2}$ at bond dimension $\chi$, bars left out.
-- `bench2.py` — driver: `python bench2.py {exact|qmc|mpo} A beta [chi]` prints one JSON line (set-up plus $10^3$ samples, wall time `t_total`).
-- `mpo_tv.py` — `python mpo_tv.py A beta chi`: MPO wall time and its total variation from $p$.
+- `bench2.py` — driver: `python bench2.py {exact|qmc} A beta` prints one JSON line (set-up plus $10^3$ samples, wall time `t_total`).
 - `walltime.py` — draws panel (d).
 
 ## How the data in `data/family_FA/` were produced
@@ -29,11 +27,9 @@ All runs use the frame $U$ (`dress.build`), one process per run on one core of a
 | `qmc_long.jsonl` | (b) | `qmc_long.sh CORE CAP A:beta ...`, cap 3600 s for $A=3$, $\beta J=1.6$ |
 | `rerun_e.jsonl` | (d) | `rerun_qe.sh` (function `e`): `bench2.py exact A beta`, $A=3,5,8,13,18,23,28,33$, $\beta J=0.3,1$ |
 | `bench4Q.jsonl`, `rerun_q.jsonl` | (d) | `bench4Q.sh` ($A\le7$) and `rerun_qe.sh` (function `q`, $A=8,13$, $\beta J=0.3$): `ESS=1 CAP=1000 bench2.py qmc A beta` |
-| `bench3B.jsonl`, `bench3C.jsonl` | (d) | `bench2.py mpo A beta 64` for $\beta J=0.3$ and $1$, $A=1,\dots,8,10,13$, cap 1000 s |
-| `mpo_tv.jsonl` | text | `mpo_tv.py 3 beta chi`, $\beta J=0.3,1$, $\chi=64,128$ |
 
 ## Measurement rules
 
 - **QMC sign, panel (b).** A run stops when $\langle s\rangle$ has relative standard error at most $10\%$ with at least $10^3$ decorrelated configurations, or at its cap. The error bar is $\sigma_s/\sqrt{N_{\rm sweeps}/2\tau_{\rm int}}$. A point is plotted only if $\langle s\rangle>2\,\delta\langle s\rangle$; where two runs share $(n,\beta)$, the one with the smaller error is used.
-- **Wall time, panel (d).** Cap 1000 s; a run that hits the cap is drawn at the cap with an upward arrow. Exact pilot sampler: `dlogp` is the largest $|\Delta\ln p|$ against `family.logp_exact` over 10 samples. QMC (`ESS=1`): configurations until $N_{\rm cfg}\langle s\rangle^2\ge10^3$. MPO purification: $\chi=64$, bars left out.
+- **Wall time, panel (d).** Cap 1000 s; a run that hits the cap is drawn at the cap with an upward arrow. Exact pilot sampler: `dlogp` is the largest $|\Delta\ln p|$ against `family.logp_exact` over 10 samples. QMC (`ESS=1`): configurations until $N_{\rm cfg}\langle s\rangle^2\ge10^3$.
 - Wall times depend on the machine; rerunning gives comparable, not identical, numbers. The sign and accuracy data are checked by `../fig05_check_claims.py`.

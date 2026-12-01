@@ -1,0 +1,32 @@
+\section{Overlap of the pilot states of an unequal split}
+\label{app:split}
+Under approximate access the error of Eq.~\eqref{eq:res-split} is divided by the overlap $\langle\omega_L\vert\omega_R\rangle$ of the normalized pilot states $\mathcal N_{L,R}\ket{\omega_{L,R}}:=p_{L,R}(\hat H)\ket{\vec 0}$. We bound its inverse under $\mathrm C(\ell_L,\ell_R)$, the condition of Eq.~\eqref{eq:res-split} itself. By Eqs.~\eqref{eq:gen-pilot} and~\eqref{eq:hyp-iso}, $p_{L,R}(H)=\mathcal N_{L,R}V\ket{\omega_{L,R}}$ and
+\begin{equation}
+  \langle\omega_L\vert\omega_R\rangle=\frac{2^{-n}\mathrm{Tr}[p_L(H)p_R(H)]}{\mathcal N_L\mathcal N_R} .
+\end{equation}
+With the amplitudes $\omega_{\vec y}=\bra{\vec y}p(\hat H)\ket{\vec 0}$ and $\mathcal N^{2}=\sum_{\vec y}|\omega_{\vec y}|^{2}$, Eq.~\eqref{eq:hdqi-expansion} gives $p(H)=\sum_{\vec y}\omega_{\vec y}P_{\vec y}$ for every $H$, so
+\begin{equation}
+  2^{-n}\mathrm{Tr}\,p(H)^{2}=\sum_{\vec y_1,\vec y_2}\omega^{*}_{\vec y_1}\omega_{\vec y_2}\big(P_{\vec y_1},P_{\vec y_2}\big).
+\end{equation}
+A pair contributes only if $P_{\vec y_1}\propto P_{\vec y_2}$, that is, if $\vec y_1+\vec y_2$ labels a product of at most $2\ell$ terms proportional to the identity. Let $N_{2\ell}$ count these products, the empty one included. Each $\vec y_1$ then pairs with at most $N_{2\ell}$ labels, each pair contributes at most $(|\omega_{\vec y_1}|^{2}+|\omega_{\vec y_2}|^{2})/2$, and $2^{-n}\mathrm{Tr}\,p(H)^{2}\le N_{2\ell}\,\mathcal N^{2}$. Together,
+\begin{align}
+  \frac{1}{\langle\omega_L\vert\omega_R\rangle}
+  &\ge\frac{\sqrt{\mathrm{Tr}\,p_L^{2}\,\mathrm{Tr}\,p_R^{2}}}{\sqrt{N_{2\ell_L}N_{2\ell_R}}\;\mathrm{Tr}[p_Lp_R]}\nonumber\\
+  &\approx\frac{1}{\sqrt{N_{2\ell_L}N_{2\ell_R}}}\,\frac{\sqrt{Z_{2\beta_L}Z_{2\beta_R}}}{Z_\beta},
+  \label{eq:split-bound}
+\end{align}
+where the last step replaces each polynomial by the exponential it approximates.
+
+The ratio of partition functions grows exponentially with $n$. Write $\beta_{L,R}=\beta/2\mp\Delta$ with $0\le\Delta\le\beta/2$, so that $2\beta_{L,R}=\beta\mp2\Delta$. The derivatives of $\ln Z_t$ are $\tfrac{d}{dt}\ln Z_t=-\langle H\rangle_t$ and $\tfrac{d^2}{dt^2}\ln Z_t=\mathrm{Var}_t(H)$, the energy variance in the Gibbs state at inverse temperature $t$. Hence $\tfrac{d}{du}\big[\ln Z_{\beta-u}+\ln Z_{\beta+u}\big]=\langle H\rangle_{\beta-u}-\langle H\rangle_{\beta+u}=\int_{-u}^{u}\mathrm{Var}_{\beta+v}(H)\,dv$, which vanishes at $u=0$ together with $\ln Z_{\beta-u}+\ln Z_{\beta+u}-2\ln Z_\beta$. Integrating from $u=0$ to $u=2\Delta$,
+\begin{align}
+  \ln\frac{\sqrt{Z_{2\beta_L}Z_{2\beta_R}}}{Z_\beta}
+  &=\tfrac12\big[\ln Z_{\beta-2\Delta}+\ln Z_{\beta+2\Delta}-2\ln Z_\beta\big]\nonumber\\
+  &=\tfrac12\int_{0}^{2\Delta}\!du\int_{-u}^{u}\!dv\,\mathrm{Var}_{\beta+v}(H)
+  \;\ge\;2\Delta^{2}v_{\min},
+  \label{eq:split-var}
+\end{align}
+with $v_{\min}$ the least variance on $[\beta-2\Delta,\beta+2\Delta]$, since the region of integration has area $4\Delta^{2}$. For a local Hamiltonian the thermal energy variance is extensive, so $v_{\min}\propto n$ and the ratio is exponential in $n$ for every unequal split. At $\beta_L=0$, $Z_0=2^n$ and $Z_{2\beta}/Z_\beta^2=\mathrm{Tr}\,\rho_\beta^2=e^{-S_2}$, so its logarithm is $(n\ln2-S_2)/2$. At infinite temperature only $\Delta=0$ exists and the ratio is one.
+For a local Hamiltonian the prefactor in Eq.~\eqref{eq:split-bound} does not compete with this growth. A product of terms proportional to the identity is either local, of weight $O(1)$, or wraps around the system. Local relations make the code distance $d$ independent of $n$, so the condition $\ell_L+\ell_R<d$ bounds both degrees by a constant. The $m$ terms then form at most $(m+1)^{2\ell}$ products of at most $2\ell$ terms, so $N_{2\ell}$ is polynomial in $n$. Relations that wrap around the system, such as $\prod_{i}Z_iZ_{i+1}=I$ on a ring, are few, and $N_{2\ell}$ stays of order one. In both cases $1/\langle\omega_L\vert\omega_R\rangle$ grows exponentially with $n$ for every $\Delta>0$.
+
+
+In the cases we examined, $N_{2\ell}$ grows far more slowly than the ratio of partition functions in Eq.~\eqref{eq:split-bound}. We leave the identification of Hamiltonians for which $N_{2\ell}$ grows much faster this ratio for future work.

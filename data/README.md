@@ -21,14 +21,12 @@ How it was produced: by the authors' Fig. 1 code, from the definitions in the Fi
 
 ## `family_FA/`
 
-Measured data of Fig. 5 (the appendix on $F(A)$), one JSON object per line, written by `code/figure-reproduction/family_FA/bench2.py` and `mpo_tv.py`; how each file was made is in `code/figure-reproduction/family_FA/README.md`. Fields: `method` (`exact`, `qmc`, `mpo`), `A`, `beta` ($\beta J$), `n` (absent on a few runs that hit their cap; $n=9(A+2)^2$), `t_total` (wall time of set-up plus $10^3$ samples in seconds; `null` if the run hit its cap).
+Measured data of Fig. 5 (the appendix on $F(A)$), one JSON object per line, written by `code/figure-reproduction/family_FA/bench2.py`; how each file was made is in `code/figure-reproduction/family_FA/README.md`. Fields: `method` (`exact`, `qmc`), `A`, `beta` ($\beta J$), `n` (absent on a few runs that hit their cap; $n=9(A+2)^2$), `t_total` (wall time of set-up plus $10^3$ samples in seconds; `null` if the run hit its cap).
 
 | File | Content | Panel |
 |---|---|---|
 | `qmc_scan.jsonl`, `qmc_long.jsonl` | QMC sign `sign` and its error `err` at $n=225$, $324$ | (b) |
 | `rerun_e.jsonl` | exact pilot sampler: `t_total`, `dlogp` (largest $\lvert\Delta\ln p\rvert$ against the exact $p$) | (d) |
 | `bench4Q.jsonl`, `rerun_q.jsonl` | QMC until $N_{\rm cfg}\langle s\rangle^2\ge10^3$: `t_total`, `sign`, `err` | (d) |
-| `bench3B.jsonl`, `bench3C.jsonl` | MPO purification, $\chi=64$, bars left out, $\beta J=0.3$ and $1$ | (d) |
-| `mpo_tv.jsonl` | MPO total variation `TV` from $p$ at $n=225$, $\chi=64,128$ | text |
 
 No external datasets are used.

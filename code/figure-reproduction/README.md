@@ -10,7 +10,7 @@ Source of truth for how each figure and table of the paper (`paper/main.tex`) is
 | Fig. 2 (`fig:source`) | `paper/figs/generator_ladder.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. The PDF in `paper/figs/` is the artifact. |
 | Fig. 3 (`fig:strings`) | `paper/figs/string_regimes.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. |
 | Fig. 4 (`fig:blocks`) | `paper/figs/fig4_blocks.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. |
-| Fig. 5 (`fig:FA`, appendix) | `paper/figs/fig_FA_short.pdf` | `fig05_family_FA.py` | `family_FA/` (model), `data/family_FA/*.jsonl` (measured QMC signs and wall times) | `generated/fig05_family_FA.pdf`, `.png` | `reproduced` | Pixel-identical to the paper figure at 600 dpi (about 2 s; Matplotlib mathtext, no LaTeX needed). Panels (a) and (c) are computed by the script; (b) and (d) plot measured data, whose production is described in `family_FA/README.md`. |
+| Fig. 5 (`fig:FA`, Appendix A) | `paper/figs/fig_FA_short.pdf` | `fig05_family_FA.py` | `family_FA/` (model), `data/family_FA/*.jsonl` (measured QMC signs and wall times) | `generated/fig05_family_FA.pdf`, `.png` | `reproduced` | Identical to the paper figure at 600 dpi except the position of the panel-(d) label "wall time (s)", which sits about 4 pt farther from the axis (about 2 s; Matplotlib mathtext, no LaTeX needed). Panels (a) and (c) are computed by the script; (b) and (d) plot measured data, whose production is described in `family_FA/README.md`. |
 | Table I (`tab:task-method-small`) | typeset in `paper/main.tex` | none | — | — | `manual-only` | Typeset table; each cell is derived in Sec. V of the paper. |
 
 ## Files
@@ -44,7 +44,7 @@ Expected summary: 17 lines `[ok]`, exit code 0.
    Command: `.venv/bin/python code/figure-reproduction/fig05_check_claims.py`. For $A=3,4$, in the frames of $H$ and of $UHU^\dagger$: $n=225, 324$; $m=177, 262$; $n_b=5, 6$; arch and bridge terms commute with all terms; each bar is a five-term anticommutation component; $N=16$, $w_X=8$, $d=\infty$.
 6. **Appendix, QMC sign, Eq. (FA-sign) and Fig. 5(b, c).**
    Same command: $-\ln\langle s\rangle$ of one bar by exact diagonalization equals $\gamma(\beta)$ ($\gamma=0.004857$, $0.2911$, $0.9249$ at $\beta J=0.3$, $1$, $1.6$); one block has $\langle s\rangle=1$ in both frames; the 27 measured signs of panel (b) agree with $e^{-n_b\gamma(\beta)}$ (max $|z|=2.51$).
-7. **Appendix, Fig. 5(d) and the MPO statement.**
-   Same command: the exact pilot sampler matches the exact $p(x)$ on every stored run (max $|\Delta\ln p|=2.7\times10^{-12}$); the MPO without the bars has total variation $0.0015$ ($\beta J=0.3$) and $0.0167$ ($\beta J=1$) from $p$ at $n=225$, the same at $\chi=64$ and $128$.
+7. **Appendix, Fig. 5(d).**
+   Same command: the exact pilot sampler matches the exact $p(x)$ on every stored run (max $|\Delta\ln p|=2.7\times10^{-12}$).
 
 Expected summary: 8 lines `[ok]`, exit code 0.

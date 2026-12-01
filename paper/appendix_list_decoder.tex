@@ -1,0 +1,43 @@
+\section{A list decoder for Pauli strings of unknown decomposition}
+\label{app:list-decoder}
+
+For a Pauli string of unknown decomposition, Secs.~\ref{sec:hyp-code} and~\ref{sec:res-thermo} require $d>4\ell$, which makes the decomposition unique. The condition simplifies the classical algorithm, and allows it to use an ordinary decoder. In this appendix we suggest to compute expectation values using a list decoder \cite{elias1957list,guruswami2005list} which makes the classical route applicable to more Hamiltonians.
+
+In the expansion of Sec.~\ref{sec:hyp-code}, a pair $(\vec y_{1},\vec y_{2})$
+contributes only if $P_{\vec y_{1}}\propto QP_{\vec y_{2}}R$, that is, only if the
+label $\vec e=\vec y_{1}+\vec y_{2}$ satisfies $P_{\vec e}\propto QR$. We call such a
+label an explanation of $QR$. It has weight at most $2\ell$, since
+$|\vec y_{1}|,|\vec y_{2}|\le\ell$, and we collect the explanations in
+\begin{equation}
+  E:=\big\{\vec e\in\mathbb F_{2}^{m}:\ |\vec e|\le2\ell,\ QR=\zeta_{\vec e}P_{\vec e},\ |\zeta_{\vec e}|=1\big\}.
+  \label{eq:list-E}
+\end{equation}
+Each contributing pair has exactly one label in $E$, its own sum
+$\vec y_{1}+\vec y_{2}$. Inside the group of $\vec e$ every pair has
+$\vec y_{1}=\vec y_{2}+\vec e$, and Eq.~\eqref{eq:res-QPR} with
+$\vec\delta_{0}=\vec e$ gives its matrix element. Summing the
+groups gives, for every $H$,
+\begin{equation}
+  \frac{\mathrm{Tr}\big[\mathcal{P}_{\ell}(H)^{\dagger}\,Q\,\mathcal{P}_{\ell}(H)\,R\big]}{2^{n}\mathcal N^{2}}
+  =\sum_{\vec e\in E}\zeta_{\vec e}\,\bra{\omega}X^{\vec e}Z^{S_{\vec e}}\ket{\omega},
+  \label{eq:list-sum}
+\end{equation}
+where $S_{\vec e}$ is the support of $\vec r+\vec t(\vec e)$, as in
+Eq.~\eqref{eq:res-QPR}.
+
+Two different labels $\vec e_{1},\vec e_{2}\in E$ give
+$P_{\vec e_{1}+\vec e_{2}}\propto I$, a product of at most $4\ell$ distinct terms
+proportional to the identity. Under $\hyperref[hyp:C]{\mathrm C(2\ell,2\ell)}$ the
+set $E$ therefore has at most one label, Eq.~\eqref{eq:list-sum} reduces to
+Eq.~\eqref{eq:res-pullback}, and Condition~\ref{hyp:Dec} returns that label. For
+$d\le4\ell$ we replace Condition~\ref{hyp:Dec} by a list decoder \cite{elias1957list,guruswami2005list}, a classical
+algorithm that returns every label of $E$ in time polynomial in $n$.
+Equation~\eqref{eq:list-sum} then takes one call to (O2) per label and moves by at
+most $2\eta|E|$ under Condition~\ref{hyp:H1Ceta}, so it is efficient when $|E|$ is
+polynomial in $m$. The normalization $2^{n}\mathcal N^{2}$ can be computed similarly with $Q=R=I$.
+
+HDQI evaluates the same sum without listing $E$. Since
+$(I\otimes R^{\mathsf T})\ket{\Phi^{n}}=(R\otimes I)\ket{\Phi^{n}}$, measuring
+$Q\otimes R^{\mathsf T}$ on its output $\ket{\Psi}$ returns the left-hand side of
+Eq.~\eqref{eq:list-sum}, and the pairs of all labels in $E$ add in that single
+measurement.

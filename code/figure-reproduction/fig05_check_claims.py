@@ -7,7 +7,7 @@ Read-only; prints one line per check and exits nonzero on a mismatch (about 30 s
 2. Eq. (FA-sign): -ln<s> of one bar by exact diagonalization equals gamma(beta); one block (A = 1) has <s> = 1 in both
    frames; two bars have <s> = e^{-2 gamma} in both frames.
 3. Panel (b): every measured QMC sign in data/family_FA/qmc_*.jsonl against e^{-n_b gamma(beta)}.
-4. Panel (d): the exact pilot sampler's |Delta ln p| and the MPO total variation stored in data/family_FA/.
+4. Panel (d): the exact pilot sampler's |Delta ln p| stored in data/family_FA/.
 
 Run from the repository root:
     .venv/bin/python code/figure-reproduction/fig05_check_claims.py
@@ -145,7 +145,4 @@ check("panel (b): measured QMC signs agree with e^{-n_b gamma(beta)} within 3 er
 # 4. panel (d) data
 dl = max(r['dlogp'] for r in Lj('rerun_e.jsonl'))
 check("panel (d): exact pilot sampler matches the exact p(x) on every stored run", dl < 1e-10, f"max |Delta ln p| = {dl:.1e}")
-for r in Lj('mpo_tv.jsonl'):
-    print(f"     MPO without the bars, n = {r['n']}, beta J = {r['beta']}, chi = {r['chi']}: TV(p_MPO, p) = {r['TV']:.4f} "
-          f"+- {r['TV_err']:.4f}  (TV(uniform, p) = {r['TV_uniform']:.4f})")
 sys.exit(1 if fails else 0)
