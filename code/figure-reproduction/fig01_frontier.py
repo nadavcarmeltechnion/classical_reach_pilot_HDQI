@@ -138,7 +138,7 @@ def panel_c(ax, z, ks):
         ax.plot(m, z[f"d_beta_2l+{k}"], color=c, ls="-", lw=1.1)
     ax.axhspan(0.46, 0.54, facecolor=BAND, edgecolor="#cfcfcb", hatch="////", lw=0)
     band_text(ax, 12, 0.50, r"$d=\infty$: no condition caps $\beta$", FS)
-    ax.text(440, 0.435, r"$d=2m/3$, exact access", fontsize=FS, ha="right", va="center", color=INK)
+    ax.text(440, 0.435, r"$d=2m/3$", fontsize=FS, ha="right", va="center", color=INK)
     b = z["d_beta_2l"]
     x = np.interp(0.30, np.nan_to_num(b, nan=-1), m)          # b rises with m
     ax.text(x - 6, 0.30, r"$2\ell$", color=BLUE, ha="right", va="center", fontsize=FS - 0.5,

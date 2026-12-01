@@ -1,4 +1,4 @@
-# The Classical Reach of the Pilot-State of Hamiltonian Decoded Quantum Interferometry
+# The Computational Reach of Classical Analogues of Hamiltonian Decoded Quantum Interferometry
 
 Nadav Carmel and Netanel H. Lindner — Department of Physics, Technion – Israel Institute of Technology
 
@@ -33,7 +33,7 @@ python3 -m venv .venv
 
 ```bibtex
 @misc{carmel2026classical,
-  title={The Classical Reach of the Pilot-State of Hamiltonian Decoded Quantum Interferometry},
+  title={The Computational Reach of Classical Analogues of Hamiltonian Decoded Quantum Interferometry},
   author={Carmel, Nadav and Lindner, Netanel H.},
   year={2026},
   howpublished={\url{https://github.com/nadavcarmeltechnion/classical_reach_pilot_HDQI}}

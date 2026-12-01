@@ -5,9 +5,9 @@
 
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{figs/fig_FA_short.pdf}
-\caption{(a) The $F(A=3)$ lattice: $n=N^2=225$ qubits on an $N\times N$ grid with $N=15$. Black dots are the qubits on which $H$ acts, gray dots are idle qubits. Blue paths are the arches of blocks 0 to 3, red segments are the bridges, and green segments are the bars.
+\caption{(a) The $F(A=3)$ lattice: $n=N^2=225$ qubits on an $N\times N$ grid with $N=15$. Black dots are the qubits on which $H$ acts; gray dots are idle qubits. Blue paths are the arches of blocks 0 to 3, red segments are the bridges, and green segments are the bars.
 (b) Measured average sign $\langle s\rangle$ of world-line QMC against $\beta J$ for $n=225$ and $324$, with one-standard-error bars. Each curve ends at the largest $\beta J$ at which, within its time cap, the measured sign exceeds twice its error bar.
-(c) Sign rate per bar, $\gamma=-\ln\langle s\rangle/n_b$, from exact diagonalization of one bar with $J'=0.7J$ (circles); it grows as $\gamma\propto \beta^4$ at small $\beta$ and as $\gamma\propto \beta$ at large $\beta$ (dashed). (d) Measured wall time for set-up plus $10^3$ samples on one core, at $\beta J=1$ (filled) and $\beta J=0.3$ (open), with arrows marking runs stopped at the time cap (dotted line). The exact pilot state samples $p(x)$ exactly, and QMC runs until $N_{\rm cfg}\langle s\rangle^2\ge10^3$.}\label{fig:FA}
+(c) Sign rate per bar, $\gamma=-\ln\langle s\rangle/n_b$, from exact diagonalization of one bar with $J'=0.7J$ (circles); it grows as $\gamma\propto \beta^4$ at small $\beta$ and as $\gamma\propto \beta$ at large $\beta$ (dashed). (d) Measured wall time for setup plus $10^3$ samples on one core, at $\beta J=1$ (filled) and $\beta J=0.3$ (open), with arrows marking runs stopped at the time cap (dotted line). The exact pilot state samples $p(x)$ exactly, and QMC runs until $N_{\rm cfg}\langle s\rangle^2\ge10^3$.}\label{fig:FA}
 \end{figure*}
 
 \section{Bit-string sampling of a local family in every computational frame}
@@ -45,7 +45,7 @@ when the corresponding product of terms of $H$ is. Hence $UHU^\dagger$ and $H$ h
 same number of its elements $N$, and the same distance $d$, and the sampler of Sec.~\ref{sec:res-records} runs on
 $UHU^\dagger$ at the same cost as on $H$.
 
-Every arch and bridge term commutes with all other terms, while within a bar $X_a$ anticommutes with the other four terms and $Z_aX_p$ with $Z_aZ_pX_t$, so the anticommutation graph of $H$ splits into isolated vertices and one five-vertex component per bar. Only the bridges give products of terms with no $X$ part, $X_gZ_b\,X_gZ_{b'}=Z_bZ_{b'}$, one for each of the four blocks. Each bridge contributes either none or both of its terms, so $N=2^4=16$ and $w_X=8$. Since none of these products is proportional to $I$, the code distance is $d=\infty$. Since $d=\infty$, no code condition caps $\beta$, any $\beta$ can be reached with a system of any size $n$.
+Every arch and bridge term commutes with all other terms, while within a bar $X_a$ anticommutes with the other four terms and $Z_aX_p$ with $Z_aZ_pX_t$, so the anticommutation graph of $H$ splits into isolated vertices and one five-vertex component per bar. Only the bridges give products of terms with no $X$ part, $X_gZ_b\,X_gZ_{b'}=Z_bZ_{b'}$, one for each of the four blocks. Each bridge contributes either none or both of its terms, so $N=2^4=16$ and $w_X=8$. Since none of these products is proportional to $I$, the code distance is $d=\infty$. Since $d=\infty$, no code condition caps $\beta$; any $\beta$ can be reached with a system of any size $n$.
 
 World-line QMC in the computational basis samples configurations of
 $Z_\beta=\mathrm{Tr}\,e^{-\beta H}$ with weights $|w|$ and reweights them by the sign of $w$, so its cost grows as

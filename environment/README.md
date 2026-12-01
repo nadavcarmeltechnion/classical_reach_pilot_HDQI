@@ -40,7 +40,7 @@ Run Python with the runner prefix:
 | Command | Working directory | Result | Notes |
 |---|---|---|---|
 | `python3 -m venv .venv && .venv/bin/pip install -r environment/requirements.txt` | repository root | passed | Python 3.13 |
-| `.venv/bin/python code/figure-reproduction/fig01_frontier.py` | repository root | passed | about 10 s; pixel-identical to `paper/figs/frontier_wide_corr_optF.pdf` at 600 dpi (TeX Live 2023) |
+| `.venv/bin/python code/figure-reproduction/fig01_frontier.py` | repository root | passed | about 10 s; pixel-identical to `paper/figs/frontier_wide_corr_optF.pdf` at 600 dpi with `matplotlib==3.10.0` (the version that drew the paper figure; TeX Live 2023); with the pinned 3.11.2, text placement differs by a few pixels |
 | `.venv/bin/python code/figure-reproduction/fig01_frontier.py --notex` | repository root | passed | fonts differ |
 | `.venv/bin/python code/figure-reproduction/fig01_check_data.py` | repository root | passed | 17/17, about 2–3 minutes |
 | `.venv/bin/python code/figure-reproduction/fig05_family_FA.py` | repository root | passed | about 2 s; pixel-identical to `paper/figs/fig_FA_short.pdf` at 600 dpi |

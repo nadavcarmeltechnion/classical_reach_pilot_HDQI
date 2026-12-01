@@ -27,8 +27,7 @@
 \newcommand{\sub}[1]{{\scriptsize\color{ink2}#1}}
 \begin{document}
 
-\title{The Classical Reach of the Pilot-State of Hamiltonian Decoded Quantum
-Interferometry}
+\title{The Computational Reach of Classical Analogues of Hamiltonian Decoded Quantum Interferometry}
 
 \author{Nadav Carmel}
 \author{Netanel H. Lindner}
@@ -36,7 +35,8 @@ Interferometry}
 
 
 \begin{abstract}
-Hamiltonian decoded quantum interferometry (HDQI) prepares the state $\mathcal{P}_{\ell}^{2}(H)/\mathrm{Tr}\,\mathcal{P}_{\ell}^{2}(H)$ for an $m$-term Pauli Hamiltonian $H$ and a polynomial $\mathcal{P}_{\ell}$ of degree $\ell$, provided that the least number $d$ of terms of $H$ whose product is proportional to the identity exceeds $2\ell$ and that its $m$-qubit pilot state can be prepared. We show that on the register of the pilot state, $H$ acts as an $m$-term Pauli operator $\hat H$, and the pilot state is $\mathcal{P}_{\ell}(\hat H)$ applied to the all-zero state. Expectation values and overlaps in the output of HDQI thereby reduce to inner products on $m$ qubits. When the pilot state has a classical description, for example a matrix product state, these inner products give the partition function under $d>2\ell$, the condition under which HDQI prepares its state, the expectation of a product of $\kappa$ Hamiltonian terms under $d>2\ell+\kappa$, reduced density matrices under $d>4\ell$ with a classical decoder, real-time thermal correlators at short times, and at all times when $d=\infty$, and, when few products of terms are diagonal, computational-basis samples under $d>2\ell+w_X$, with $w_X\le2\ell$ the largest weight of a diagonal product of terms that the sampler uses. For thermal states a Pauli expectation value with fixed $\kappa$ reaches the same inverse temperature $\beta\approx d/(2.24 \lVert H\rVert )$ that HDQI reaches. We find a class of Hamiltonians, defined by a condition on their anticommutation graph, whose pilot state has bond dimension $\ell+1$; it contains the two classes known before. HDQI is then more efficient than our classical computation only for pilot states without a classical description, for distances $2\ell<d\le4\ell$, and for eigenstates, long-time correlators at finite $d$, and bit-string sampling when many products of Hamiltonian terms are diagonal.
+Hamiltonian decoded quantum interferometry (HDQI) prepares the state $\mathcal{P}_{\ell}^{2}(H)/\mathrm{Tr}\,\mathcal{P}_{\ell}^{2}(H)$ for an $m$-term Hamiltonian $H$ and a polynomial $\mathcal{P}_{\ell}$ of degree $\ell$, given a condition on the structure of $H$ and quantum access to a state that contains information on both the Hamiltonian and the polynomial, called HDQI's \textit{pilot} state. Where HDQI offers a quantum advantage on physical Hamiltonians is still unclear. We therefore examine the reach of classical algorithms working under qualitatively analogous classical conditions, which allows us to narrow down and identify tasks for which HDQI has a possible advantage. We show that on the register of the pilot state, $H$ acts as an $m$-term Pauli operator $\hat H$, and the pilot state is $\mathcal{P}_{\ell}(\hat H)$ applied to the all-zero state. Expectation values in the output of HDQI thereby reduce to inner products on the pilot state. We use this to compute physically motivated tasks, including the expectation value of any Pauli string, and to sample bit strings classically from the output state of HDQI, in polynomial time under an additional condition on the structure of $H$. We find a class of Hamiltonians, defined by a condition on their anticommutation graph, whose pilot state corresponding to $\mathcal P_\ell$ has bond dimension $\ell+1$; it generalizes the two classes known before. We conclude by stating where HDQI might have an advantage over classical computation.
+
 \end{abstract}
 
 \maketitle
@@ -46,61 +46,39 @@ Hamiltonian decoded quantum interferometry (HDQI) prepares the state $\mathcal{P
 \label{sec:intro}
 
 Understanding dynamical and equilibrium properties of strongly correlated quantum systems remains a fundamental challenge in modern physics and chemistry, since the problem's dimension grows exponentially with the number of particles. 
-Simulating such a system often requires computing either the ground state, the Gibbs state and its time evolution operator~\cite{landau1980statistical,altland2010condensed,sachdev2011quantum}, which are functions of the Hamiltonian $H$. 
-On a quantum computer, ground states can be prepared by a variety of methods including variational optimization of parametrized circuits~\cite{peruzzo2014variational,cerezo2021variational}, by phase estimation~\cite{kitaev1995quantum,abrams1999quantum,aspuru2005simulated}, by projecting a trial state with a spectral filter~\cite{poulin2009preparing,lin2020near}, by quantum Krylov methods~\cite{stair2020multireference,cortes2022quantum,kirby2023exact,seki2021quantum,rammal2026orthogonal}, by imaginary-time evolution~\cite{motta2020determining}, and by dissipative dynamics~\cite{kraus2008preparation,verstraete2009quantum,cubitt2023dissipative}; Gibbs states can be prepared by sampling based on phase estimation~\cite{poulin2009sampling}, by quantum Metropolis sampling~\cite{temme2011quantum}, and by simulating Lindblad dynamics whose steady state is the Gibbs state~\cite{chen2023quantum,chen2023efficient}; and time evolution by Hamiltonian simulation~\cite{childs2012hamiltonian,low2017optimal}. A primitive common to many of these methods is the application of a polynomial
-in $H$. The projector, $e^{-\beta H}$ and $e^{-iHt}$ can each be approximated by a
-polynomial, and its degree sets the computational complexity of a corresponding quantum
-algorithm~\cite{low2017optimal,low2019hamiltonian,gilyen2019quantum,martyn2021grand}.
+Simulating such a system often requires computing either the ground state, the Gibbs state, or its time-evolution operator~\cite{landau1980statistical,altland2010condensed,sachdev2011quantum}, which are functions of the Hamiltonian $H$. 
+On a quantum computer, ground states can be prepared by a variety of methods including: variational optimization of parametrized circuits~\cite{peruzzo2014variational,cerezo2021variational}, phase estimation~\cite{kitaev1995quantum,abrams1999quantum,aspuru2005simulated}, projecting a trial state with a spectral filter~\cite{poulin2009preparing,lin2020near}, quantum Krylov methods~\cite{stair2020multireference,cortes2022quantum,kirby2023exact,seki2021quantum,rammal2026orthogonal}, imaginary-time evolution~\cite{motta2020determining}, and dissipative dynamics~\cite{kraus2008preparation,verstraete2009quantum,cubitt2023dissipative}; Gibbs states can be prepared by sampling based on phase estimation~\cite{poulin2009sampling}, by quantum Metropolis sampling~\cite{temme2011quantum}, and by simulating Lindblad dynamics whose steady state is the Gibbs state~\cite{chen2023quantum,chen2023efficient}; and time evolution by Hamiltonian simulation~\cite{childs2012hamiltonian,low2017optimal}. A primitive common to many of these methods is the application of a polynomial in $H$. The projector, $e^{-\beta H}$, and $e^{-iHt}$ can each be approximated by a polynomial, and its degree sets the computational complexity of a corresponding quantum algorithm~\cite{low2017optimal,low2019hamiltonian,gilyen2019quantum,martyn2021grand}.
 
-Recently, Hamiltonian decoded quantum interferometry
-(HDQI)~\cite{schmidhuber2025hamiltonian,bu2026hamiltonian} was proposed as a quantum algorithm to apply polynomials of the Hamiltonian. 
-Given a Hamiltonian $H$ on $n$ qubits and a polynomial $\mathcal{P}_{\ell}(H)$ of degree $\ell$, HDQI prepares
-the state
+Recently, Hamiltonian decoded quantum interferometry (HDQI)~\cite{schmidhuber2025hamiltonian,bu2026hamiltonian} was proposed as a quantum algorithm to apply polynomials of the Hamiltonian. 
+Given a Hamiltonian $H$ on $n$ qubits and a polynomial $\mathcal{P}_{\ell}(H)$ of degree $\ell$, HDQI prepares the state
 \begin{equation}
   \rho_{\mathcal{P}_{\ell}}=\frac{\mathcal{P}_{\ell}(H)^{\dagger}\mathcal{P}_{\ell}(H)}{\mathrm{Tr}\,\mathcal{P}_{\ell}(H)^{\dagger}\mathcal{P}_{\ell}(H)}, \label{eq:hdqi-rho}
 \end{equation}
 by preparing its purification
 $\ket{\Psi}\propto\bigl(\mathcal{P}_{\ell}(H)\otimes I\bigr)\ket{\Phi^{n}}$, where
 $\ket{\Phi^{n}} \propto \sum_{\vec x\in\{0,1\}^{n}}\ket{\vec x}\ket{\vec x}$ is the
-maximally entangled state of two $n$-qubit \textit{state} registers
-(Sec.~\ref{sec:hdqi}). Our results build on the structure of HDQI, so we first give a high-level overview of the quantum algorithm, which proceeds in three steps: (i) write the polynomial into a \textit{pilot} register, (ii) apply products of Hamiltonian terms (products of Pauli strings) to the first state register controlled on the pilot state, (iii) disentangle the pilot register from the state registers. We now describe each step in more detail. First, a quantum circuit prepares an auxiliary \textit{pilot} register in the
-\textit{pilot state} $\sum_{\vec y}w_{\vec y}\ket{\vec y}$, a superposition of labels
-$\vec y\in\{0,1\}^{m}$ with at most $\ell$ ones, whose amplitudes $w_{\vec y}$ are fixed by
-the polynomial. The label $\vec y$ marks the product of Hamiltonian terms, $P_{\vec y}=P_{1}^{y_{1}}\cdots P_{m}^{y_{m}}$, thus $\mathcal{P}_{\ell}(H)=\sum_{\vec y}w_{\vec y}P_{\vec y}$. Second,
-operations on the state registers, controlled by the pilot register, apply $P_{\vec y}$
-to the first state register and give
+maximally entangled state of two $n$-qubit \textit{state} registers (Sec.~\ref{sec:hdqi}). Our results build on the structure of HDQI, so we first give a high-level overview of the quantum algorithm, which proceeds in three steps: (i) prepare a state that contains information on the polynomial and the Hamiltonian into a \textit{pilot} register, (ii) apply products of Hamiltonian terms (products of Pauli strings) to the first state register controlled on the pilot state, and (iii) disentangle the pilot register from the state registers.
+
+We now describe each step in more detail. First, a quantum circuit prepares an auxiliary \textit{pilot} register in the \textit{pilot state} $\sum_{\vec y}w_{\vec y}\ket{\vec y}$, a superposition of labels $\vec y\in\{0,1\}^{m}$ with at most $\ell$ ones, whose amplitudes $w_{\vec y}$ are fixed by the polynomial. The label $\vec y$ marks the product of Hamiltonian terms, $P_{\vec y}=P_{1}^{y_{1}}\cdots P_{m}^{y_{m}}$; thus $\mathcal{P}_{\ell}(H)=\sum_{\vec y}w_{\vec y}P_{\vec y}$. Second, operations on the state registers, controlled by the pilot register, apply $P_{\vec y}$ to the first state register and give
 \begin{equation} \label{eq:hdqi-controlled}
   \sum_{\vec y}w_{\vec y}\ket{\vec y}_{\rm pilot}\bigl(P_{\vec y}\otimes I\bigr)\ket{\Phi^{n}}_{\rm state},
 \end{equation}
-in which the pilot register is entangled with the state registers. Third, a unitary
-disentangles the pilot register by identifying $\vec y$ from the state registers, which
-leaves $\ket{\Psi}$, the purification of Eq.~\ref{eq:hdqi-rho}, on the state registers alone. HDQI is efficient under two conditions: (1) that the pilot state can be prepared efficiently on a quantum computer, and (2) that the identification of $\vec y$ can be carried out by the disentangling unitary, efficiently and unambiguously.
+in which the pilot register is entangled with the state registers. Third, a unitary disentangles the pilot register by identifying $\vec y$ from the state registers, which leaves $\ket{\Psi}$, the purification of Eq.~\eqref{eq:hdqi-rho}, on the state registers alone. HDQI is efficient under two conditions: (1) that the pilot state can be prepared efficiently on a quantum computer, and (2) that the identification of $\vec y$ can be carried out by the disentangling unitary, efficiently and unambiguously.
 
-The second assumption is a condition on $d$, the smallest number of distinct terms of
-$H$ whose product is proportional to the identity, with $d=\infty$ if there is none. This
-number is a property of the Hamiltonian alone: it depends on which Pauli strings appear in
-$H$, not on their coefficients, the polynomial or the pilot state, and it can be constant
-in the system size, grow with it, or be infinite. The identification of $\vec y$ is
-unambiguous if $d>2\ell$: the operators $P_{\vec y}$ of labels with at most $\ell$ ones
-are then distinct up to a phase. In the language of coding theory, the labels are error
-strings, $P_{\vec y}$ is their syndrome under the code that the terms of $H$ define,
-identifying $\vec y$ is decoding~\cite{regev2009lattices}, and $d$ is the
-\textit{code distance} of $H$~\cite{jordan2025optimization}.
+The second assumption is a condition on $d$, the smallest number of distinct terms of $H$ whose product is proportional to the identity, with $d=\infty$ if there is none. This number is a property of the Hamiltonian alone: it depends on which Pauli strings appear in $H$, not on their coefficients, the polynomial or the pilot state, and it can be constant in the system size, grow with it, or be infinite. The identification of $\vec y$ is unambiguous if $d>2\ell$: the operators $P_{\vec y}$ of labels with at most $\ell$ ones are then distinct up to a phase. In the language of coding theory, the labels are error strings, $P_{\vec y}$ is their syndrome under the code that the terms of $H$ define, identifying $\vec y$ is decoding~\cite{regev2009lattices}, and $d$ is the \textit{code distance} of $H$~\cite{jordan2025optimization}.
 
+Where HDQI offers a quantum advantage on physical Hamiltonians is still unclear. Some models on which it is known to run efficiently are code Hamiltonians, random spin glasses and constructed nonlocal models~\cite{schmidhuber2025hamiltonian,piveteau2026gibbs,ShangWangStilckFranca2026}, and classical algorithms can compute some relevant tasks using polynomial resources on several of them~\cite{schmidhuber2025hamiltonian,piveteau2026gibbs,zhou2026gibbs}. We therefore ask the converse question: what can a classical computer compute if, like HDQI, it can access a classical representation of the pilot state efficiently? 
+In this work, we use a duality between HDQI's pilot state and its output state~\cite{shang2026homomorphic,hastings2026complexity,ShangWangStilckFranca2026}. We use the duality to compute expectation values, including any Pauli string given a classical ordinary decoder, and to sample bit strings from $\rho_{\mathcal{P}_{\ell}}$. We compare the range of applicability of these classical methods with that of HDQI for an identical Hamiltonian, polynomial and tasks (Fig.~\ref{fig:frontier} and Table~\ref{tab:task-method-small}). Finally, using the duality, we obtain a new class of Hamiltonians on which HDQI's pilot state can be efficiently prepared. We now describe each result in turn.
 
+The classical algorithm for computing expectation values in the state $\rho_{\mathcal{P}_{\ell}}$ requires that the pilot state has an efficient classical description, for example a matrix product state. HDQI and the classical algorithm differ in the condition on $d$, the \textit{code distance} of the Hamiltonian, which must satisfy an inequality with the polynomial degree $\ell$ so that the correspondence $\ket{\vec{y}} \leftrightarrow P_{\vec{y}}$ is injective. For all tasks HDQI with ordinary decoding requires $d>2\ell$, while variants of HDQI go beyond this condition (Sec. \ref{sec:hdqi}). With the classical algorithm we compute the partition function, energy moments, the expectation of any Pauli string, thermal correlators up to time linear in $d/\lVert H\rVert$ and at every time when $d=\infty$, and reduced density matrices. Additionally, we give a classical algorithm that draws computational-basis bit strings from $\rho_{\mathcal{P}_\ell}$ at a cost we derive exactly, which is polynomial when only a polynomial number of products of Hamiltonian terms are diagonal in the computational basis. Each of these tasks is possible under it's own condition on $d$, different and more restrictive in some cases than that of the quantum algorithm. For some of the tasks defined in Table~\ref{tab:task-method-small}, a classical list decoder  relaxes this condition (App.~\ref{app:list-decoder}).
 
-Where HDQI offers a quantum advantage on physical Hamiltonians is still unclear. The
-models on which it is known to run efficiently are code Hamiltonians, random spin glasses
-and constructed nonlocal models~\cite{schmidhuber2025hamiltonian,piveteau2026gibbs,ShangWangStilckFranca2026}, and classical algorithms match it on several of them~\cite{schmidhuber2025hamiltonian,piveteau2026gibbs,zhou2026gibbs}. We therefore ask the converse question: what can a classical computer compute if, like HDQI, it can access the pilot state efficiently? 
-In this work, we establish a duality between HDQI's pilot state and its output state. This duality was established independently by ~\cite{shang2026homomorphic,hastings2026complexity,ShangWangStilckFranca2026}, and it was used to show that low-degree expectation values in the output of HDQI are equal to expectation values in the normalized pilot state ~\cite{shang2026homomorphic}. We use the duality to compute, with a classical decoder, Pauli expectation values of unknown decomposition and reduced density matrices, to compute real-time thermal correlators, and to sample bit strings from $\rho_{\mathcal{P}_{\ell}}$.
-We compare the range of applicability of these classical methods with that of HDQI. Finally, using the duality, we obtain a new class of
-Hamiltonians on which HDQI's pilot state can be efficiently prepared. We now describe each result in turn.
+When computing expectation values on thermal states, HDQI uses a polynomial $\mathcal P_\ell$ that approximates $e^{-\beta x/2}$, and the conditions in Table~\ref{tab:task-method-small} refer to this symmetric split $e^{-\beta H}=e^{-\beta H/2}e^{-\beta H/2}$. A classical computation can instead split $e^{-\beta H}$ unequally, and in the extreme case use a single pilot state whose polynomial approximates $e^{-\beta x}$. In Sec.~\ref{sec:res-thermo} we discuss the pros and cons of using different splits; namely, at fixed $d$ a computation with an asymmetric split can reach a larger $\beta$. In exchange, an error in the classically held pilot state, which the symmetric split keeps at the same size, is amplified by a factor that grows exponentially with $n$ at fixed $\beta>0$ (App.~\ref{app:split}).
 
-The classical algorithm for computing expectation values in the state $\rho_{\mathcal{P}_{\ell}}$ requires that the pilot state has an efficient classical description, for example a matrix product state. It can be used to compute in polynomial-time tasks such as computing partition functions and thermofield-double (TFD) overlaps, observable expectation values and energy moments, reduced density matrices, and correlation functions. HDQI and the classical algorithm differ in the condition on $d$, the \textit{code distance} of the Hamiltonian, which must satisfy an inequality with the polynomial degree $\ell$ so that the correspondence $\ket{\vec{y}} \leftrightarrow P_{\vec{y}}$ is injective. We compare each task with HDQI at equal polynomial and Hamiltonian size (Fig.~\ref{fig:frontier} and Table~\ref{tab:task-method-small}). For all tasks HDQI with ordinary decoding requires $d>2\ell$. Variants of HDQI go beyond this condition (Sec. \ref{sec:hdqi}). Using the classical algorithm, the partition function can be classically computed under $d>2\ell$, the expectation of a product of $\kappa$ Hamiltonian terms under $d>2\ell+\kappa$ \cite{shang2026homomorphic}, reduced density matrices under $d>4\ell$ with an ordinary decoder, which a list decoder relaxes (App.~\ref{app:list-decoder}), and correlation functions up to time linear in $d/\lVert H\rVert$, and at every time when $d=\infty$. Additionally, we give a classical algorithm that draws computational-basis bit strings from $\rho_{\mathcal{P}_\ell}$ under $d>2\ell+w_X$, with $w_X\le2\ell$ the largest weight of a diagonal product of terms that it uses, at a cost we derive exactly, which is polynomial when only a polynomial number of products of Hamiltonian terms are diagonal in the computational basis. For thermal states, $\mathcal P_\ell$ approximates $e^{-\beta x/2}$, and the conditions above refer to the symmetric split $e^{-\beta H}=e^{-\beta H/2}e^{-\beta H/2}$, the only split that HDQI prepares. A classical computation can instead split $e^{-\beta H}$ unequally, and in the extreme case use a single pilot state whose polynomial approximates $e^{-\beta x}$. The degree of every approximating polynomial contains a part set by the accuracy alone, which the condition $d>2\ell+\kappa$ of the symmetric split counts twice and the condition $d>\ell+\kappa$ of a single polynomial counts once, Eqs.~\eqref{eq:res-degree}--\eqref{eq:res-reach-asym}. At fixed $d$ the single pilot state therefore reaches a larger $\beta$ (Sec.~\ref{sec:res-thermo}). In exchange, an error in the classically held pilot state, which the symmetric split keeps at the same size, is amplified by a factor that grows exponentially with $n$ at fixed $\beta>0$ (App.~\ref{app:split}).
+Finally, we find a class of Hamiltonians, defined by a condition on their anticommutation graph, whose pilot state $\mathcal P_\ell(\hat{H})\ket{0}$ is a matrix product state of bond dimension $\ell+1$. It generalizes the two classes known before~\cite{schmidhuber2025hamiltonian,wocjan2026factorization} and enlarges the set of Hamiltonians whose pilot state can be prepared efficiently with standard techniques~\cite{schon2005sequential,melnikov2023quantum,iten2016quantum}. For anticommutation blocks of $O(\log m)$ terms the pilot state is constructed in polynomial time as a tensor network $\mathcal P_\ell(\hat{H})\ket{0}$; previous constructions for small components need quasi-polynomial preprocessing~\cite{schmidhuber2025hamiltonian,bu2026hamiltonian}.
 
-Finally, we find a class of Hamiltonians, defined by a condition on their anticommutation graph, whose pilot state is a matrix product state of bond dimension $\ell+1$. It contains the two classes known before~\cite{schmidhuber2025hamiltonian,wocjan2026factorization} and enlarges the set of Hamiltonians whose pilot state can be prepared efficiently with standard techniques~\cite{schon2005sequential,melnikov2023quantum,iten2016quantum}. For anticommutation blocks of $O(\log m)$ terms the pilot state is constructed in polynomial time; previous constructions for small components need quasi-polynomial preprocessing~\cite{schmidhuber2025hamiltonian,bu2026hamiltonian}. HDQI is then more efficient than our classical computation only for pilot states without a classical description, for distances $2\ell<d\le4\ell$, and for eigenstates, long-time correlators at finite $d$, and bit strings when many products of terms are diagonal. Together, these results narrow the gap between what HDQI computes as a quantum algorithm and what can be computed classically.
+HDQI is then more efficient than our classical computation for pilot states without a classical description, for distances $2\ell<d\le4\ell$, and for eigenstate sampling, long-time correlators at finite $d$, and bit string sampling from generic Hamiltonians obeying HDQI's conditions when many products of terms are diagonal. Together, these results narrow the gap between what HDQI computes as a quantum algorithm and what can be computed classically in polynomial time and memory.
 
-The rest of the paper is organized as follows: In Sec~\ref{sec:hdqi} we review HDQI and its assumptions. In Sec~\ref{sec:duality} we describe the duality between the pilot state and the output state of HDQI, and in Sec.~\ref{sec:hypotheses} we give the conditions under which each task can be performed using a polynomial-time classical algorithm. In Sec.~\ref{sec:results} we compute each task of Table~\ref{tab:task-method-small} classically: In Sec.~\ref{sec:res-thermo} we give the conditions under which a classical computer computes expectation values in polynomial time and memory, together with the approximation error. In Sec~\ref{sec:res-records} we develop a classical algorithm that samples bit strings from $p(x)=\bra{x}\rho_{\mathcal{P}_{\ell}}\ket{x}$ under the conditions of Sec.~\ref{sec:hypotheses}. Finally, in Sec~\ref{sec:classes} we use the duality to find a class of Hamiltonians with matrix-product pilot states that contains the two previously known classes~\cite{schmidhuber2025hamiltonian,bu2026hamiltonian,wocjan2026factorization}. We conclude in Sec~\ref{sec:conclusions}.
+The rest of the paper is organized as follows: In Sec.~\ref{sec:hdqi} we review HDQI and its assumptions. In Sec.~\ref{sec:duality} we describe the duality between the pilot state and the output state of HDQI, and in Sec.~\ref{sec:hypotheses} we give the conditions under which each task can be performed using a polynomial-time classical algorithm. In Sec.~\ref{sec:results} we compute each task of Table~\ref{tab:task-method-small} classically: In Sec.~\ref{sec:res-thermo} we give the conditions under which a classical computer computes expectation values in polynomial time and memory, together with the approximation error. In Sec.~\ref{sec:res-records} we develop a classical algorithm that samples bit strings from $p(x)=\bra{x}\rho_{\mathcal{P}_{\ell}}\ket{x}$ under the conditions of Sec.~\ref{sec:hypotheses}. Finally, in Sec.~\ref{sec:classes} we use the duality to find a class of Hamiltonians with matrix-product pilot states that contains the two previously known classes~\cite{schmidhuber2025hamiltonian,bu2026hamiltonian,wocjan2026factorization}. We conclude in Sec.~\ref{sec:conclusions}.
 
 \begin{table*}[t]
 \def\wT{0.19\textwidth}\def\wH{0.255\textwidth}\def\wE{0.33\textwidth}\def\wP{0.19\textwidth}
@@ -112,11 +90,7 @@ along with the output of HDQI or the calls that the classical algorithm makes. T
 the error that approximate access, within relative error $\eta$ of the pilot state, adds to the exact
 classical value. The observable is a product of $\kappa$ Hamiltonian terms, with the product known
 unless specified otherwise. For the standard and
-Wightman correlators (Sec.~\ref{sec:res-thermo}), $\ell_\beta$ is the degree of the polynomial that
-approximates $e^{-\beta x/2}$, $\ell_t$ is the degree of the polynomial that approximates $e^{-ixt}$
-within $\epsilon$, and $\kappa_Q$ and $\kappa_R$ count the terms in $Q$ and $R$. $N$ is the number of
-products of at most $2\ell$ terms that are diagonal in the computational basis. It is polynomial when
-such products are few and exponential when $H$ has an extensive diagonal part. $w_X\le2\ell$ is the largest weight that the sampler needs for one of these products. Assumptions~\ref{as:1},
+Wightman correlators $G_{\beta,\tau}(t)$ (Eq.~\ref{eq:res-corr}, Sec.~\ref{sec:res-thermo}), $\ell_\beta$ is the degree of the polynomial that approximates $e^{-\beta x/2}$, $\ell_t$ is the degree of the polynomial that approximates $e^{-ixt}$ within $\epsilon$, and $\kappa_Q$ and $\kappa_R$ count the terms in $Q$ and $R$. For bit-string sampling, $N$ is the number of products of at most $2\ell$ terms that are diagonal in the computational basis (or equivalently, the number of elements in the code $\mathcal{C}_X$ of Eq~\ref{eq:res-CX}). It is polynomial when such products are few and exponential when $H$ has an extensive diagonal part. $w_X\le2\ell$ is the largest weight that the sampler needs for one of these products. Assumptions~\ref{as:1},
 \ref{as:2a} and~\ref{as:2b} are stated in Sec.~\ref{sec:hdqi}, the access hypotheses and the operations
 (O1)--(O4) in Sec.~\ref{sec:hyp-access}, the code conditions and the decoder in
 Sec.~\ref{sec:hyp-code}, and the count $N$ in Sec.~\ref{sec:res-records}; each classical cell
@@ -125,7 +99,6 @@ is derived in Sec.~\ref{sec:results}. TFD: thermofield double (Sec.~\ref{sec:res
 \begin{tabular}{@{}p{\wT}p{\wH}p{\wE}p{\wP}@{}}
  & \parbox[t]{\cH}{\centering HDQI with ordinary decoding\\ on a quantum computer\\[2pt]\sub{Assumption~\ref{as:1}, a pilot-state circuit;\\ Assumptions \ref{as:2a} and~\ref{as:2b}, a coherent\\ weight-$\ell$ decoder}} & \parbox[t]{\cE}{\centering classical, exact access\\ with ordinary decoding\\ Condition~\ref{hyp:H1C}\\[2pt]\sub{code condition $\cdot$ calls to the decoder\\ and to (O1)--(O4)}} & \parbox[t]{\cP}{\centering classical,\\ approximate access\\ Condition~\ref{hyp:H1Ceta}\\[2pt]\sub{error added to the exact\\ value; pilot within\\ relative error $\eta$}} \\[6pt]\hline
 \rule{0pt}{3pt} & & & \\[-6pt]
-\task{25pt}{eigenstate sampling\\\sub{\cite{schmidhuber2025hamiltonian,piveteau2026gibbs,shang2026homomorphic}}} & \cell{fill2l}{25pt}{\cH}{$d>2\ell$\\\sub{phase estimation}} & \cell{fillnone}{25pt}{\cE}{not reached} & \cell{fillnone}{25pt}{\cP}{---} \\\noalign{\vskip 2.5pt}
 \task{34pt}{partition function, free energy\\\sub{\cite{hastings2026complexity,schmidhuber2025hamiltonian}}} & \cell{fill2l}{34pt}{\cH}{$d>2\ell$\\\sub{proposed in \cite{schmidhuber2025hamiltonian}, no guarantee}} & \cell{fill2l}{34pt}{\cE}{$d>2\ell$\\\sub{one call to (O1)}} & \cell{white}{34pt}{\cP}{relative $2\eta+\eta^{2}$} \\\noalign{\vskip 2.5pt}
 \task{25pt}{TFD overlap between\\ couplings $\mathbf{c}$ and $\mathbf{c}'$} & \cell{fill2l}{25pt}{\cH}{$d>2\max(\ell,\ell')$\\\sub{swap test, $O(\epsilon^{-2})$ shots}} & \cell{fill2l}{25pt}{\cE}{$d>2\max(\ell,\ell')$\\\sub{one call to (O3), two to (O1)}} & \cell{white}{25pt}{\cP}{additive $2(\eta+\eta')$} \\\noalign{\vskip 2.5pt}
 \task{25pt}{internal energy $\langle H\rangle$\\\sub{\cite{schmidhuber2025hamiltonian,shang2026homomorphic,hastings2026complexity}}} & \cell{fill2l}{25pt}{\cH}{$d>2\ell$\\\sub{measure, $O(\epsilon^{-2})$ shots}} & \cell{fillfixed}{25pt}{\cE}{$d>2\ell+1$\\\sub{$m$ calls to (O2)}} & \cell{white}{25pt}{\cP}{$+\,2K\eta$} \\\noalign{\vskip 2.5pt}
@@ -134,7 +107,8 @@ is derived in Sec.~\ref{sec:results}. TFD: thermofield double (Sec.~\ref{sec:res
 \task{25pt}{Any Pauli $Q$} & \cell{fill2l}{25pt}{\cH}{$d>2\ell$\\\sub{$O(\epsilon^{-2})$ shots}} & \cell{filldec}{25pt}{\cE}{$d>4\ell$\\\sub{one decoder call, one call to (O2)}} & \cell{white}{25pt}{\cP}{$+\,2\eta$} \\\noalign{\vskip 2.5pt}
 \task{34pt}{reduced density matrix\\ of a set $A$ of qubits} & \cell{fill2l}{34pt}{\cH}{$d>2\ell$\\\sub{shadow tomography,\\ $O(4^{|A|}|A|\log n/\epsilon^{2})$ shots \cite{huang2020predicting}}} & \cell{filldec}{34pt}{\cE}{$d>4\ell$\\\sub{$4^{|A|}$ decoder calls,\\ at most $4^{|A|}$ calls to (O2)}} & \cell{white}{34pt}{\cP}{trace distance $\leq\eta$} \\\noalign{\vskip 2.5pt}
 \task{52pt}{thermal correlators:\\ standard $\tfrac12\langle\{Q(t),R\}\rangle_\beta$\\ and Wightman $G_{\beta,\beta/2}(t)$\\\sub{\cite{kubo1957statistical,foini2019eth,parker2019universal}}} & \cell{fill2l}{52pt}{\cH}{$d>2\ell_\beta$\\\sub{HDQI at $e^{-\beta x/2}$, then Hamiltonian\\ simulation to any $t$~\cite{low2017optimal}}} & \cell{fillgrow}{52pt}{\cE}{$d>2\ell_\beta+2\ell_t+\kappa_Q+\kappa_R$\\\sub{short $t$ unless $d=\infty$\\ $2\ell_t$ calls to (O4), one to (O3), one to (O1)}} & \cell{white}{52pt}{\cP}{$+\,2\eta+2\epsilon$\\$+\,O(\eta\epsilon,\epsilon^{2})$} \\\noalign{\vskip 2.5pt}
-\task{25pt}{bitstring sampling\\ (computational basis)} & \cell{fill2l}{25pt}{\cH}{$d>2\ell$\\\sub{measure}} & \cell{fillcx}{25pt}{\cE}{$d>2\ell+w_X$\\\sub{cost $O(nN)$, $N$ calls to (O2)}} & \cell{white}{25pt}{\cP}{total variation $\leq\eta$} \\\noalign{\vskip 2.5pt}
+\task{25pt}{bit-string sampling\\ (computational basis)} & \cell{fill2l}{25pt}{\cH}{$d>2\ell$\\\sub{measure}} & \cell{fillcx}{25pt}{\cE}{$d>2\ell+w_X$\\\sub{cost $O(nN)$, $N$ calls to (O2)}} & \cell{white}{25pt}{\cP}{total variation $\leq\eta$} \\\noalign{\vskip 2.5pt}
+\task{25pt}{eigenstate sampling\\\sub{\cite{schmidhuber2025hamiltonian,piveteau2026gibbs,shang2026homomorphic}}} & \cell{fill2l}{25pt}{\cH}{$d>2\ell$\\\sub{phase estimation}} & \cell{fillnone}{25pt}{\cE}{not reached} & \cell{fillnone}{25pt}{\cP}{---} \\\noalign{\vskip 2.5pt}
 \end{tabular}
 \par\vspace{6pt}\begin{tabular}{@{}ll@{\hspace{14pt}}ll@{}}
 \setlength{\fboxsep}{0pt}\colorbox{fill2l}{\rule{0pt}{7pt}\hspace{14pt}} & $d>2\ell$, the condition HDQI prepares under & \setlength{\fboxsep}{0pt}\colorbox{fillfixed}{\rule{0pt}{7pt}\hspace{14pt}} & $d>2\ell+c$, a fixed surplus $c=1$, $k$ or $\kappa$ \\
@@ -161,9 +135,7 @@ under $d>2\ell$ (blue) and $d>4\ell$ (orange).
 (c)~Largest $\beta$ that each condition of (a) admits at $\delta=10^{-4}$ and
 $K=\lVert H\rVert$, Eq.~\eqref{eq:res-reach}, for the ring
 $H=\sum_{i=0}^{n-1}Z_{i}Z_{i+1}+\sum_{i=0}^{r-1}X_{2i+1}$ of $n=2r$ sites (indices modulo
-$n$), with $m=3r$ terms and $d=n=2m/3$. Its anticommutation graph is $r$ disjoint
-three-term paths \cite{bu2026hamiltonian}, so the pilot state is an exact matrix product state
-(Fig.~\ref{fig:strings}(b), Sec.~\ref{sec:classes}) and the classical algorithm has exact access.
+$n$), with $m=3r$ terms and $d=n=2m/3$.
 (d)~Largest $\beta K/d$ versus $tK/d$ for the standard and Wightman correlators with
 $\kappa_Q=\kappa_R=1$ (violet, shade gives $d$), which need $d>2\ell_\beta+2\ell_t+2$,
 Eq.~\eqref{eq:res-corr-code}. Here $\ell_t$ is the least degree at which the Jacobi--Anger
@@ -182,7 +154,7 @@ where $m$ is polynomial in $n$ and $P_1,\dots,P_m$ are distinct $n$-qubit Pauli
 strings in a fixed order. For a polynomial
 $\mathcal{P}_{\ell}(x)=\sum_{k=0}^{\ell}a_kx^k$ of degree $\ell$ with $a_k\in\mathbb C$, Hamiltonian decoded
 quantum interferometry (HDQI), introduced in Ref.~\cite{schmidhuber2025hamiltonian}
-for $c_i=\pm1$ and extended to real $c_i$ in Ref.~\cite{bu2026hamiltonian} prepares the state $\rho_{\mathcal{P}_{\ell}}$ of Eq.~\eqref{eq:hdqi-rho} by preparing its purification
+for $c_i=\pm1$ and extended to real $c_i$ in Ref.~\cite{bu2026hamiltonian}, prepares the state $\rho_{\mathcal{P}_{\ell}}$ of Eq.~\eqref{eq:hdqi-rho} by preparing its purification
 \begin{align}
   \ket{\Psi}
   &=\frac{2^{n/2}}{\sqrt{\mathrm{Tr}\,\mathcal{P}_{\ell}(H)^{\dagger}\mathcal{P}_{\ell}(H)}}
@@ -250,12 +222,12 @@ $P_{\vec y_1}\propto P_{\vec y_2}$, then $\vec y_1=\vec y_2$; that is, every
 product of at most $\ell$ Hamiltonian terms is a distinct Pauli string.
 \end{assumption}
 
-\noindent Assumption~\ref{as:2a} is equivalent to $d>2\ell$ with $d$ the least number of Hamiltonian terms multiplied to the identity. If two different labels $\vec y_1,\vec y_2$ of weight at most $\ell$ had $P_{\vec y_1}\propto P_{\vec y_2}$, the product $P_{\vec y_1}P_{\vec y_2}$ would be proportional to $I$, a product of at most $2\ell$ distinct terms equal to the identity, so $d\le2\ell$. Thus if no such choice exists, $d>2\ell$. Conversely, suppose $d\le 2\ell$, so that some $d$ distinct terms multiply to a multiple of the identity, and split these terms into two disjoint groups of $\lceil d/2\rceil$ and $\lfloor d/2\rfloor$ terms, labelled $\vec y_1$ and $\vec y_2$, each of weight at most $\ell$. Because the groups are disjoint, $P_{\vec y_1}P_{\vec y_2}$ is, up to a sign, the product of all $d$ terms and hence proportional to $I$; multiplying on the right by $P_{\vec y_2}$, whose square is proportional to $I$, gives $P_{\vec y_1}\propto P_{\vec y_2}$, so two different labels of weight at most $\ell$ name the same Pauli string up to a phase, which Assumption 2a forbids.
+\noindent Assumption~\ref{as:2a} is equivalent to $d>2\ell$ with $d$ the least number of Hamiltonian terms that multiply to the identity. If two different labels $\vec y_1,\vec y_2$ of weight at most $\ell$ had $P_{\vec y_1}\propto P_{\vec y_2}$, the product $P_{\vec y_1}P_{\vec y_2}$ would be proportional to $I$, a product of at most $2\ell$ distinct terms equal to the identity, so $d\le2\ell$. Thus if no such choice exists, $d>2\ell$. Conversely, suppose $d\le 2\ell$, so that some $d$ distinct terms multiply to a multiple of the identity, and split these terms into two disjoint groups of $\lceil d/2\rceil$ and $\lfloor d/2\rfloor$ terms, labeled $\vec y_1$ and $\vec y_2$, each of weight at most $\ell$. Because the groups are disjoint, $P_{\vec y_1}P_{\vec y_2}$ is, up to a sign, the product of all $d$ terms and hence proportional to $I$; multiplying on the right by $P_{\vec y_2}$, whose square is proportional to $I$, gives $P_{\vec y_1}\propto P_{\vec y_2}$, so two different labels of weight at most $\ell$ name the same Pauli string up to a phase, which Assumption 2a forbids.
 
 The algorithm acts on an $m$-qubit register $A$ and two $n$-qubit registers $B$
 and $C$, initialized in $\ket{\omega}_A\ket{\Phi^n}_{BC}$. Applying, for
 $i=m,m-1,\dots,1$, the Pauli string $P_i$ to $B$ controlled on the $i$th qubit
-of $A$ gives Eq.~\ref{eq:hdqi-controlled}.  
+of $A$ gives Eq.~\eqref{eq:hdqi-controlled}.  
 The coherent Bell measurement
 \begin{equation}
   U=\mathrm{SWAP}_{B\leftrightarrow C}\,(\mathrm{Had}^{\otimes n}\otimes I)\,
@@ -289,7 +261,7 @@ A quantum circuit with a number of gates
 polynomial in $n$ implements $D_H^{(\ell)}$:
 \begin{equation}
   D_H^{(\ell)}\ket{\vec y}_A\ket{B^{\mathsf T}\vec y}_{BC}
-  =\ket{0}_A\ket{B^{\mathsf T}\vec y}_{BC},\qquad |\vec y|\le\ell,
+  =\ket{0}_A\ket{B^{\mathsf T}\vec y}_{BC},\qquad |\vec y|\le\ell.
   \label{eq:hdqi-decoder}
 \end{equation}
 \end{assumption}
@@ -344,24 +316,24 @@ sets $T_{i}$ with $\delta_{i}=1$.
 
 The linear map
 \begin{equation}
-  V:\mathcal G\to\mathcal B(\mathcal H),\qquad V\ket{\vec y}:=P_{\vec y},
+  V:\mathcal G\to\mathcal B(\mathcal H),\qquad V\ket{\vec y}:=P_{\vec y}
   \label{eq:gen-V}
 \end{equation}
 is implemented in HDQI as the layer of controlled Pauli strings
-that produces state~\eqref{eq:hdqi-controlled}. A product of Hamiltonian terms acting on the image of $V$ is equivalent to acting with a single Pauli string on register A:
+that produces state~\eqref{eq:hdqi-controlled}. A product of Hamiltonian terms acting on the image of $V$ is equivalent to acting with a single Pauli string on register $A$:
 \begin{equation}
     P_{\vec\delta}\,V=V\,X^{\vec\delta}Z^{T(\vec\delta)}
-  \qquad\text{for every }\vec\delta\in\mathbb F_{2}^{m},
+  \qquad\text{for every }\vec\delta\in\mathbb F_{2}^{m}.
   \label{eq:gen-lift}
 \end{equation}
-True for any $H$. To see why, note that one can reorder
+This is true for any $H$. To see why, note that one can reorder
 $P_{i}P_{\vec y}$ by moving $P_{i}$ past
 $P_{1}^{y_{1}}\cdots P_{i-1}^{y_{i-1}}$, which multiplies it by
 $(-1)^{\sum_{j\in T_{i}}y_{j}}$, the eigenvalue of $Z^{T_{i}}$ on $\ket{\vec y}$,
 and then $P_{i}P_{i}^{y_{i}}=P_{i}^{y_{i}+1}$ toggles bit $i$, which is $X_{i}$. A
 product of several terms adds no further sign, because $Z^{T_{i}}$ acts only on
-qubits before $i$ and the $X$ factors of later terms therefore commute with it. The same lift appears in \cite{shang2026homomorphic,hastings2026complexity,ShangWangStilckFranca2026}. 
-Taking $\vec\delta=e_{i}$ in Eq.~\eqref{eq:gen-lift} and summing as in equation \ref{eq:hdqi-H}
+qubits before $i$ and the $X$ factors of later terms therefore commute with it. The same lift appears in Refs.~\cite{shang2026homomorphic,hastings2026complexity,ShangWangStilckFranca2026}. 
+Taking $\vec\delta=e_{i}$ in Eq.~\eqref{eq:gen-lift} and summing as in Eq.~\eqref{eq:hdqi-H}
 gives
 \begin{equation}
   H\,V=V\,\hat H,
@@ -377,7 +349,7 @@ the anticommutation structure of $H$. For a commuting $H$ every $T_{i}$ is empty
 and $\hat H=\sum_{i}c_{i}X_{i}$.
 
 Since $V\ket{\vec 0}=I$, applying Eq.~\eqref{eq:gen-Hhat} $k$ times gives
-$H^{k}=V\hat H^{k}\ket{\vec 0}$, hence
+$H^{k}=V\hat H^{k}\ket{\vec 0}$, and hence
 $\mathcal{P}_{\ell}(H)=V\mathcal{P}_{\ell}(\hat H)\ket{\vec 0}$. Each term of $\hat H$ toggles one
 bit, so $\mathcal{P}_{\ell}(\hat H)\ket{\vec 0}$ is supported on labels of weight at most
 $\ell$. The pilot state is therefore
@@ -393,7 +365,7 @@ amplitudes through $\beta$-functions, sums over all orderings of a multiset of
 Hamiltonian terms of the sign that sorting each ordering produces.
 Equation~\eqref{eq:gen-pilot} identifies the $\beta$-function of order $k$ with
 the matrix element $\bra{\vec y}\hat H^{k}\ket{\vec 0}$.
-In Fig~\ref{fig:source}(a) we draw the two sides of Eq.~\eqref{eq:gen-Hhat}.
+In Fig.~\ref{fig:source}(a) we draw the two sides of Eq.~\eqref{eq:gen-Hhat}.
 
 \begin{figure*}[t]
 \includegraphics[width=0.78\textwidth]{figs/generator_ladder.pdf}
@@ -408,7 +380,7 @@ unnormalized pilot state. (b)~For a pilot state held as a matrix product state o
 bond dimension $D$, the energy moment $\mathrm{Tr}[\mathcal{P}_{\ell}(H)^{\dagger}H^{k}\mathcal{P}_{\ell}(H)]$ is the
 contraction of $k$ layers of $\hat H$, a matrix product operator of bond dimension
 $\chi\le m$, between two copies of $\ket{\omega}$ (Sec.~\ref{sec:res-thermo}). Applied
-and compressed one layer at a time it costs
+and compressed one layer at a time, it costs
 $O\big(m\chi^{3}\sum_{j\le k}D_{\ell+j}^{3}\big)$ operations, where
 $D_{\ell+j}$ bounds the Schmidt rank of polynomials of degree $\ell+j$ in
 $\hat H$ applied to $\ket{\vec 0}$. No object of dimension $4^{n}$ is formed.}
@@ -416,7 +388,7 @@ $\hat H$ applied to $\ket{\vec 0}$. No object of dimension $4^{n}$ is formed.}
 
 \section{Conditions for efficient classical computations}
 \label{sec:hypotheses}
-Four conditions, of two types, make the tasks above classically computable. The first type concerns access to the pilot state. In Sec~\ref{sec:hyp-access} we define when a classical computer holds an efficient representation of the pilot state and when it has approximate access to it, together with four primitive operations, (O1)--(O4), that this access supports. For a matrix product state, a classical description of this kind also yields a polynomial-time quantum circuit that prepares the pilot state, as Assumption~\ref{as:1} requires (Sec.~\ref{sec:hyp-access}). The second type concerns the code. In Sec~\ref{sec:hyp-code} we give the counterparts of Assumptions~\ref{as:2a} and~\ref{as:2b}: a condition on the symplectic code of $H$ that generalizes Assumption~\ref{as:2a}, and the existence of a classical decoder for that code, which only some of the tasks require.
+Four conditions, of two types, make the tasks above classically computable. The first type concerns access to the pilot state. In Sec.~\ref{sec:hyp-access} we define when a classical computer holds an efficient representation of the pilot state and when it has approximate access to it, together with four primitive operations, (O1)--(O4), that this access supports. For a matrix product state, a classical description of this kind also yields a polynomial-time quantum circuit that prepares the pilot state, as Assumption~\ref{as:1} requires (Sec.~\ref{sec:hyp-access}). The second type concerns the code. In Sec.~\ref{sec:hyp-code} we give the counterparts of Assumptions~\ref{as:2a} and~\ref{as:2b}: a condition on the symplectic code of $H$ that generalizes Assumption~\ref{as:2a}, and the existence of a classical decoder for that code, which only some of the tasks require.
 \subsection{Access to the pilot state}
 \label{sec:hyp-access}
 
@@ -428,7 +400,7 @@ $4^{n}$.
 \begin{Condition}[access]\label{hyp:H1C}
 For a class $\mathcal C$
 of classical descriptions of vectors of $\mathcal G$ and a degree $\ell$,
-the pilot state $\mathcal{P}_{\ell}(\hat H)|\vec 0\rangle$, has a description in $\mathcal C$ that is built from
+the pilot state $\mathcal{P}_{\ell}(\hat H)|\vec 0\rangle$ has a description in $\mathcal C$ that is built from
 $(\{P_{i}\},\mathbf c,\mathcal{P}_{\ell})$ in time and memory polynomial in $m,\ell$, and further operations needed for specific tasks run on these descriptions in time and memory polynomial in $m,\ell$.
 \end{Condition}
 
@@ -442,11 +414,11 @@ of measurement records;
 members of $\mathcal C$, which gives overlaps across couplings and correlators
 built from two polynomials;
 (O4) the application of $\hat H$ such that the result is again in $\mathcal C$, which gives
-energy moments. The algorithm can also be applied as an approximation,
+energy moments. The algorithm can also be applied as an approximation:
 
 \begin{Condition}[approximate access]\label{hyp:H1Ceta}
 The same
-as condition \ref{hyp:H1C}, except that the description held for
+as Condition~\ref{hyp:H1C}, except that the description held for
 $\mathcal{P}_{\ell}(\hat H)\ket{\vec 0}$ is one of a vector $\tilde w$ with
 \begin{equation}
   \eta:=\frac{\big\lVert\tilde w-\mathcal{P}_{\ell}(\hat H)\ket{\vec 0}\big\rVert}
@@ -527,18 +499,18 @@ Assumption~\ref{as:2a}, it also holds if and only if
   d>\ell_{1}+\ell_{2},
   \label{eq:hyp-distance}
 \end{equation}
-where $d$ is again the minimal number of Hamiltonian Pauli terms that multiplies to the identity.
+where $d$ is again the minimal number of Hamiltonian Pauli terms that multiply to the identity.
 
 When $d=\infty$, the vectors $\Symp(P_i)$ are linearly independent over $\mathbb F_2$, so $m\le2n$, $\hyperref[hyp:C]{\mathrm C(\ell_{1},\ell_{2})}$ holds for every $\ell_1,\ell_2$, and $V$ preserves inner products on all of $\mathcal G$. Since $f(H)V=Vf(\hat H)$ for every function $f$, by Eq.~\eqref{eq:gen-Hhat} applied to the polynomial that equals $f$ on the spectra of $H$ and $\hat H$, we have $f(H)=Vf(\hat H)\ket{\vec 0}$. The identities of Sec.~\ref{sec:res-thermo} then hold with $\mathcal{P}_{\ell}$ replaced by any $f$, with no truncation, for example $e^{-\beta H/2}$ at every $\beta$ and $e^{-iHt}$ at every $t$. The decoder of Condition~\ref{hyp:Dec} is then Gaussian elimination on $B^{\mathsf T}$. What remains is Condition~\ref{hyp:H1C} for the vector $f(\hat H)\ket{\vec 0}$.
 
-Each result in section \ref{sec:results} evaluates one inner product of the form of
+Each result in Sec.~\ref{sec:results} evaluates one inner product of the form of
 Eq.~\eqref{eq:hyp-iso} between the pilot state and the pilot state acted on by the
 operator whose value is sought, and $\ell_{1}$ and $\ell_{2}$ are the largest label
 weights of the two. The norm of the pilot state compares weight $\ell$ with weight
-$\ell$, which is $\hyperref[hyp:C]{\mathrm C(\ell,\ell)}$, the same distance-condition as in HDQI. The operator $\hat H^{k}$ raises the weight by at most $k$, so the $k$-th
+$\ell$, which is $\hyperref[hyp:C]{\mathrm C(\ell,\ell)}$, the same distance condition as in HDQI. The operator $\hat H^{k}$ raises the weight by at most $k$, so the $k$-th
 energy moment needs $\hyperref[hyp:C]{\mathrm C(\ell,\ell+k)}$. A Pauli string that is a known product of
 $\kappa$ Hamiltonian terms acts on the pilot state as $X^{\vec\delta_{0}}Z^{S}$
-with $|\vec\delta_{0}|=\kappa$ (Eq.~\ref{eq:res-QPR}), which raises the
+with $|\vec\delta_{0}|=\kappa$ (Eq.~\eqref{eq:res-QPR}), which raises the
 weight by at most $\kappa$, so its expectation needs $\hyperref[hyp:C]{\mathrm C(\ell,\ell+\kappa)}$,
 and the energy $\hyperref[hyp:C]{\mathrm C(\ell,\ell+1)}$. Two polynomials of degrees $a$ and $b$ give
 $\hyperref[hyp:C]{\mathrm C(a,b)}$ for their overlap and $\hyperref[hyp:C]{\mathrm C(a,b+\kappa)}$ for a correlator
@@ -567,13 +539,13 @@ exists.
 
 \noindent Condition \ref{hyp:Dec} differs from Assumption~\ref{as:2b} in three respects. It is called once per
 observable, on a single syndrome, and classically. It decodes at weight $2\ell$
-instead of $\ell$. And it must report the absence of a solution for every input,
-because a vanishing matrix element is certified by that report and by nothing else. For $d\le4\ell$ several labels can share the syndrome, and App.~\ref{app:list-decoder} replaces Condition~\ref{hyp:Dec} by a list decoder that returns all of them.
+instead of $\ell$. And it must report the absence of a solution for every input \cite{berlekamp1968algebraic,massey1969shift,patterson1975algebraic,berlekamp1978inherent},
+because a vanishing matrix element is certified by that report and by nothing else. For $d\le4\ell$ several labels can share the syndrome, and App.~\ref{app:list-decoder} replaces Condition~\ref{hyp:Dec} by a list decoder \cite{guruswami1999improved} that returns all of them.
 
 \section{Classically Efficient Computations}
 \label{sec:results}
 
-In Sec~\ref{sec:res-thermo} we present the three duality formulas, Eqs.~(\ref{eq:res-Z})--(\ref{eq:res-moments}), each of which can be evaluated in polynomial time and memory under the conditions and primitive operations of Sec.~\ref{sec:hypotheses}. We then compute each task of Table~\ref{tab:task-method-small} from these formulas and give the cost, the conditions, and the approximation error of each calculation. In Sec~\ref{sec:res-records} we give a classical algorithm that samples bit strings $x\in\mathbb{F}_2^n$ from the distribution $p(x)=\bra{x}\rho_{\mathcal{P}_{\ell}}\ket{x}$ at a cost of $O(nN)$ operations, where $N$ is the number of ordered products $P_{\vec{\delta}}$ of Hamiltonian terms that are diagonal; the algorithm runs in polynomial time when $N$ is polynomial in $m$. 
+In Sec.~\ref{sec:res-thermo} we present the three duality formulas, Eqs.~(\ref{eq:res-Z})--(\ref{eq:res-moments}), each of which can be evaluated in polynomial time and memory under the conditions and primitive operations of Sec.~\ref{sec:hypotheses}. We then compute each task of Table~\ref{tab:task-method-small} from these formulas and give the cost, the conditions, and the approximation error of each calculation. In Sec.~\ref{sec:res-records} we give a classical algorithm that samples bit strings $x\in\mathbb{F}_2^n$ from the distribution $p(x)=\bra{x}\rho_{\mathcal{P}_{\ell}}\ket{x}$ at a cost of $O(nN)$ operations, where $N$ is the number of ordered products $P_{\vec{\delta}}$ of Hamiltonian terms that are diagonal; the algorithm runs in polynomial time when $N$ is polynomial in $m$. 
 
 Throughout, $\langle A\rangle_{\mathcal{P}_{\ell}}$ denotes the expectation value of an operator $A$ in $\rho_{\mathcal{P}_{\ell}}$,
 \begin{equation}
@@ -599,12 +571,12 @@ $\ell+\kappa$, $\kappa:=|\vec\delta_{0}|$, so Eq.~\eqref{eq:hyp-iso} gives, unde
 $\hyperref[hyp:C]{\mathrm C(\ell,\ell+\kappa)}$,
 \begin{equation}
   \frac{\mathrm{Tr}\big[\mathcal{P}_{\ell}(H)^{\dagger}\,Q\,\mathcal{P}_{\ell}(H)\,R\big]}{2^{n}\mathcal N^{2}}
-  =\zeta\,\bra{\omega}X^{\vec\delta_{0}}Z^{S}\ket{\omega} .
+  =\zeta\,\bra{\omega}X^{\vec\delta_{0}}Z^{S}\ket{\omega},
   \label{eq:res-pullback}
 \end{equation}
-That is, a Pauli expectation value in the normalized pilot state on $m$ qubits. The identity holds
+that is, a Pauli expectation value in the normalized pilot state on $m$ qubits. The identity holds
 under $\hyperref[hyp:C]{\mathrm C(\ell,\ell+\kappa)}$, takes one call to (O2) and no decoder, and moves by at most
-$2\eta$ under condition \ref{hyp:H1Ceta}. When no decomposition is known,
+$2\eta$ under Condition~\ref{hyp:H1Ceta}. When no decomposition is known,
 Condition~\ref{hyp:Dec} returns it in one call, and Eq.~\eqref{eq:res-pullback} holds under $\hyperref[hyp:C]{\mathrm C(2\ell,2\ell)}$. If Condition \ref{hyp:Dec} reports
 that no label of weight at most $2\ell$ exists, the left-hand side vanishes.
 
@@ -622,24 +594,24 @@ stated with it:
   &&\hyperref[hyp:C]{\mathrm C(\ell,\ell+k)},
   \label{eq:res-moments}
 \end{align}
-with $\vec\delta_{0}$ and $S$ those of Eq.~\ref{eq:res-QPR} for the pair
+with $\vec\delta_{0}$ and $S$ those of Eq.~\eqref{eq:res-QPR} for the pair
 $(I,Q)$. The partition function of Eq.~\eqref{eq:res-Z} holds under exactly
 Assumption~\ref{as:2a}, the condition under which HDQI prepares its state, takes one call
-to (O1), and moves by a relative $2\eta+\eta^{2}$ under condition \ref{hyp:H1Ceta}. HDQI carries
+to (O1), and moves by a relative $2\eta+\eta^{2}$ under Condition~\ref{hyp:H1Ceta}. HDQI carries
 this identity as the normalization of its output. A Pauli expectation value,
 Eq.~\eqref{eq:res-Q}, holds under $\hyperref[hyp:C]{\mathrm C(\ell,\ell+\kappa)}$, takes one call to (O2), and
-moves by at most $2\eta$ under condition \ref{hyp:H1Ceta}. The energy is a sum of terms with
+moves by at most $2\eta$ under Condition~\ref{hyp:H1Ceta}. The energy is a sum of terms with
 $\kappa=1$, and its condition $\hyperref[hyp:C]{\mathrm C(\ell,\ell+1)}$, that is $d>2\ell+1$, is the
 condition of HDQI's semicircle theorem~\cite[Thm.~4]{schmidhuber2025hamiltonian}. It
 takes $m$ calls to (O2) and moves by at most $2\eta\sum_{i}|c_{i}|$ under
-condition \ref{hyp:H1Ceta}. The $k$-th moment holds under $\hyperref[hyp:C]{\mathrm C(\ell,\ell+k)}$, takes at most
+Condition~\ref{hyp:H1Ceta}. The $k$-th moment holds under $\hyperref[hyp:C]{\mathrm C(\ell,\ell+k)}$, takes at most
 $m^{k}$ calls to (O2), since $\hat H^{k}$ is a sum of at most $m^{k}$ Pauli strings, or
 $k$ calls to (O4) with access to degree $\ell+k$, and moves by at most $2\eta K^{k}$ under
-condition \ref{hyp:H1Ceta}, with $K\ge\lVert\hat H\rVert$.
+Condition~\ref{hyp:H1Ceta}, with $K\ge\lVert\hat H\rVert$.
 
 For two coupling vectors $\mathbf c$ and $\mathbf c'$ on the same strings, with normalized pilot states $\ket{\omega}$ and $\ket{\omega'}$ of degrees $\ell$ and $\ell'$, the normalized overlap of $\mathcal{P}_{\ell}(H_{\mathbf c})$ and $\mathcal{P}_{\ell}'(H_{\mathbf c'})$ is $\langle\omega\vert\omega'\rangle$ under $\hyperref[hyp:C]{\mathrm C(\ell,\ell)}$ and $\hyperref[hyp:C]{\mathrm C(\ell',\ell')}$, takes one call to (O3) and two to (O1), and moves by at most $2(\eta+\eta')$ under approximate access, with $\eta'$ the relative error of $\ket{\omega'}$.
 
-Using \ref{eq:res-Z} and \ref{eq:res-Q} gives a way to compute the reduced density matrix of a set $A$ of qubits:
+Using Eqs.~\eqref{eq:res-Z} and~\eqref{eq:res-Q} gives a way to compute the reduced density matrix of a set $A$ of qubits:
 \begin{equation}
   \mathrm{Tr}_{\bar A}\,\rho_{\mathcal{P}_{\ell}}
   =2^{-|A|}\sum_{Q\ \mathrm{on}\ A}\langle Q\rangle_{\mathcal{P}_{\ell}}\,Q ,
@@ -654,7 +626,7 @@ syndrome $\Symp(Q)$ under $\hyperref[hyp:C]{\mathrm C(2\ell,2\ell)}$. When no pr
 of at most $2\ell$ Hamiltonian terms is proportional to $Q$, the decoder reports that
 no label exists, so $\langle Q\rangle_{\mathcal{P}_{\ell}}=0$. The reduced density matrix
 holds under $\hyperref[hyp:C]{\mathrm C(2\ell,2\ell)}$, takes $4^{|A|}$ decoder calls and at most $4^{|A|}$ calls to
-(O2), and, evaluated on the projected vector under condition \ref{hyp:H1Ceta}, is the reduced state of
+(O2), and, evaluated on the projected vector under Condition~\ref{hyp:H1Ceta}, is the reduced state of
 $\sigma$, within trace distance $\eta$ of that of $\rho_{\mathcal{P}_{\ell}}$.
 
 Thermal states require polynomials that approximate an exponential. The Chebyshev truncation of $e^{-bx}$ on $[-K,K]$, $b>0$, has relative error at most $\delta$ whenever its degree satisfies~\cite{schmidhuber2025hamiltonian}
@@ -678,7 +650,7 @@ with
   \label{eq:res-reach}
 \end{equation}
 so at large $d$ every fixed surplus $c$ reaches $\beta\approx d/(2.24K)$, the
-reach of HDQI itself, and $\hyperref[hyp:C]{\mathrm C(2\ell,2\ell)}$ reaches half of it, see Fig~\ref{fig:frontier}.
+reach of HDQI itself, and $\hyperref[hyp:C]{\mathrm C(2\ell,2\ell)}$ reaches half of it, see Fig.~\ref{fig:frontier}.
 
 The thermal results above, like HDQI, use the symmetric split $e^{-\beta H}=e^{-\beta H/2}e^{-\beta H/2}$. A classical computation can split $e^{-\beta H}$ unequally: by cyclicity of the trace, $\mathrm{Tr}(e^{-\beta H}Q)=\mathrm{Tr}(e^{-\beta_LH}Qe^{-\beta_RH})$ for every $\beta_L+\beta_R=\beta$. Let $p_L$ and $p_R$ be polynomials of degrees $\ell_L$ and $\ell_R$ that approximate $e^{-\beta_Lx}$ and $e^{-\beta_Rx}$, and let $\mathcal N_L\ket{\omega_L}:=p_L(\hat H)\ket{\vec 0}$ and $\mathcal N_R\ket{\omega_R}:=p_R(\hat H)\ket{\vec 0}$ be their pilot states. With $\vec\delta_0$ and $S=T(\vec\delta_0)$ those of Eq.~\eqref{eq:res-QPR} for the pair $(Q,I)$, Eq.~\eqref{eq:hyp-iso} gives
 \begin{equation}
@@ -693,7 +665,7 @@ The split moves the code condition and the access error in opposite directions. 
   2.24\,\beta K+0.65\ln(12/\varepsilon)\le d-1-c .
   \label{eq:res-reach-asym}
 \end{equation}
-Compared with Eq.~\eqref{eq:res-reach}, the accuracy term enters once instead of twice, so at fixed $d$ and $\varepsilon$ the inverse temperature increases.  Under approximate access  (condition~\ref{hyp:H1Ceta}), the access error of Eq.~\eqref{eq:res-split} is divided by $\langle\omega_L\vert\omega_R\rangle\approx Z_\beta/\sqrt{Z_{2\beta_L}Z_{2\beta_R}}$. This overlap equals one only at $\beta_L=\beta_R$, where Eq.~\eqref{eq:res-stability} bounds the error by $2\eta$. At $\beta_L=0$ it is $\langle\vec 0\vert\omega\rangle\approx e^{-(n\ln2-S_2)/2}$, with $S_2$ the R\'enyi-2 entropy of $e^{-\beta H}/Z_\beta$, which is exponentially small in $n$ at fixed $\beta>0$ (see appendix \ref{app:split}). The asymmetric split is therefore preferable when the pilot state is held exactly, condition~\ref{hyp:H1C}, or with $\eta\ll\langle\vec 0\vert\omega\rangle$.
+Compared with Eq.~\eqref{eq:res-reach}, the accuracy term enters once instead of twice, so at fixed $d$ and $\varepsilon$ the inverse temperature increases.  Under approximate access  (Condition~\ref{hyp:H1Ceta}), the access error of Eq.~\eqref{eq:res-split} is divided by $\langle\omega_L\vert\omega_R\rangle\approx Z_\beta/\sqrt{Z_{2\beta_L}Z_{2\beta_R}}$. This overlap equals one only at $\beta_L=\beta_R$, where Eq.~\eqref{eq:res-stability} bounds the error by $2\eta$. At $\beta_L=0$ it is $\langle\vec 0\vert\omega\rangle\approx e^{-(n\ln2-S_2)/2}$, with $S_2$ the R\'enyi-2 entropy of $e^{-\beta H}/Z_\beta$, which is exponentially small in $n$ at fixed $\beta>0$ (see App.~\ref{app:split}). The asymmetric split is therefore preferable when the pilot state is held exactly, Condition~\ref{hyp:H1C}, or with $\eta\ll\langle\vec 0\vert\omega\rangle$.
 
 
 The generalized correlator~\cite{foini2019eth,parker2019universal}
@@ -701,7 +673,7 @@ The generalized correlator~\cite{foini2019eth,parker2019universal}
   G_{\beta,\tau}(t)&=\frac{\mathrm{Tr}\big[e^{-(\beta-\tau)H}Q(t)\,e^{-\tau H}R\big]}{Z_{\beta}} \\
   Q(t)&=e^{iHt}Qe^{-iHt}, \nonumber
 \end{align}
-with $0\le\tau\le\beta$, $Q,R$ Pauli strings, interpolates between the two common thermal correlators. The standard correlator of linear response is the average of the endpoints,
+with $0\le\tau\le\beta$ and $Q,R$ Pauli strings, interpolates between the two common thermal correlators. The standard correlator of linear response is the average of the endpoints,
 $\tfrac12\big[G_{\beta,0}(t)+G_{\beta,\beta}(t)\big]=\tfrac12\langle\{Q(t),R\}\rangle_{\beta}$, and the Wightman correlator is the midpoint, $G_{\beta,\beta/2}(t)$. Both correlators need only the pilot state of $e^{-\beta H/2}$, that is, the symmetric split; other values of $\tau$ amplify the access error, as shown at the end of this subsection. Let $G_\beta$ be a polynomial
 of degree $\ell_\beta$ that approximates $e^{-\beta x/2}$ on $[-K,K]$, and let
 $\mathcal N\ket{\omega}:=G_\beta(\hat H)\ket{\vec 0}$, so that $Z_\beta=2^n\mathcal N^2$ by
@@ -734,7 +706,7 @@ where
 \end{equation}
 $S_q=T(\vec\delta_q)$, $S_r=T(\vec\delta_r)$, and $S'_r$ is the support of
 $\vec r+\vec t(\vec\delta_r)$ with $r_j=\lambda(R,P_j)$, as in Eq.~\eqref{eq:res-QPR}. These identities hold only where $V$ preserves inner products, and $e^{-i\hat Ht}$ spreads
-$\ket{\omega}$ over labels of every weight. For finite $d$ we therefore replace $e^{-ixt}$ by a polynomial of degree $\ell_t$ with $\sup_{[-K,K]}|c_t(x)-e^{-ixt}|\le\epsilon$; its Chebyshev (Jacobi-Anger) truncation has $\ell_t=O(Kt+\log(1/\epsilon))$, ~\cite{low2019hamiltonian,gilyen2019quantum}. This way, the two vectors in Eqs.~\eqref{eq:res-corr-std} and~\eqref{eq:res-corr-W} have
+$\ket{\omega}$ over labels of every weight. For finite $d$ we therefore replace $e^{-ixt}$ by a polynomial of degree $\ell_t$ with $\sup_{[-K,K]}|c_t(x)-e^{-ixt}|\le\epsilon$; its Chebyshev (Jacobi--Anger) truncation has $\ell_t=O(Kt+\log(1/\epsilon))$~\cite{low2019hamiltonian,gilyen2019quantum}. This way, the two vectors in Eqs.~\eqref{eq:res-corr-std} and~\eqref{eq:res-corr-W} have
 label weights at most $\ell_\beta+\ell_t+\kappa_Q$ and $\ell_\beta+\ell_t+\kappa_R$, so both
 correlators hold under $\hyperref[hyp:C]{\mathrm C(\ell_\beta+\ell_t+\kappa_Q,\,
 \ell_\beta+\ell_t+\kappa_R)}$, that is
@@ -755,13 +727,13 @@ simulation~\cite{low2017optimal}.
 The error is bounded independently of $n$ and $t$. Take $K=\sum_i|c_i|$, so the spectra of
 both $H$ and $\hat H$ lie in $[-K,K]$. The operator between
 $\bra{\omega}$ and $\ket{\omega}$ in Eq.~\eqref{eq:res-corr-Ct} is unitary, and Eq.~\eqref{eq:res-stability} bounds the change caused by approximate access by $2\eta$.
-Replacing each time-evolution by the approximating polynomial changes this operator by at most $2\epsilon+\epsilon^2$ in norm, so the total error is $2\eta+2\epsilon+O(\eta\epsilon,\epsilon^2)$.
+Replacing each time evolution by the approximating polynomial changes this operator by at most $2\epsilon+\epsilon^2$ in norm, so the total error is $2\eta+2\epsilon+O(\eta\epsilon,\epsilon^2)$.
 For $\tau\notin\{0,\beta/2,\beta\}$ this no longer holds. A single pilot state of $e^{-\beta H/2}$ leaves imaginary-time evolution in the evaluated operator, and Eq.~\eqref{eq:res-stability} then bounds the error by $2\eta$ times its norm, which in general grows with $n$. Two pilot states, of $e^{-(\beta-\tau)H}$ and $e^{-\tau H}$, keep the operator unitary but introduce the normalization factor $\sqrt{Z_{2\beta-2\tau}Z_{2\tau}}/Z_\beta$, which grows exponentially with $n$. This factor is the inverse of the overlap in Eq.~\eqref{eq:res-split} at $\beta_L=\beta-\tau$, $\beta_R=\tau$; App.~\ref{app:split} derives this overlap.
 
 \subsection{Efficient bit-string sampling}
 \label{sec:res-records}
 
-Sampling bit-strings $x\in\mathbb F_{2}^{n}$ out of the distribution defined by $p(x)=\bra{x} \rho_{\mathcal{P}_{\ell}} \ket{x}$ is hard in general, since there is an exponential number of possible bit-strings. Here we give an algorithm whose complexity depends on properties of the Hamiltonian alone, and is not always exponential. To do that, we will sample one bit at a time, building on the chain rule
+Sampling bit strings $x\in\mathbb F_{2}^{n}$ from the distribution defined by $p(x)=\bra{x} \rho_{\mathcal{P}_{\ell}} \ket{x}$ is hard in general, since there is an exponential number of possible bit strings. Here we give an algorithm whose complexity depends on properties of the Hamiltonian alone and is not always exponential. To do that, we sample one bit at a time, building on the chain rule
 \begin{equation}
 p(x)=\Pr[x_1]\cdot\Pr[x_2|x_1]\cdot\Pr[x_3|x_1x_2]\cdots\Pr[x_n|x_1\dots x_{n-1}] \label{eq:chain_rule}
 \end{equation}
@@ -796,26 +768,26 @@ weight at most $2\ell$, the empty label included, so at most $N$ coefficients $\
 $c_{i}X_{i}Z^{T_{i}}$ of Eq.~\eqref{eq:gen-Hhat}: an $X$ on the diagonal and a $Z$ at
 each earlier site $j$ with $\lambda_{ij}=1$. (a)~Commuting $H$: no strings, and $\hat H$
 is a matrix product operator of bond dimension $\chi\le2$. (b)~Small connected components
-of the anticommutation graph: every string stays inside its component, the pilot state has
+of the anticommutation graph: every string stays inside its component, and the pilot state has
 bond dimension $D=\ell+1$ on blocks of local dimension $q\le2^{\mathcal M}$, with
 $\mathcal M$ the size of the largest component. (c)~Predecessor-uniform ordering:
 $\lambda_{ij}$ depends only on $\max(i,j)$, every string is a prefix, $\chi\le3$ and
-$D=\ell+1$. (d)~Blocks of consecutive terms (grey lines): any strings inside a block, and
+$D=\ell+1$. (d)~Blocks of consecutive terms (gray lines): any strings inside a block, and
 each term anticommutes with all terms of all earlier blocks or with none of them. The pilot
 state has $D=\ell+1$ at every block boundary.}
 \end{figure*}
 
-To use equation \ref{eq:chain_rule} for the bit $x_j$ (starting at $j=1$ up to $j=n$) is to sample from $\Pr[x_j | x_1 \dots x_{j-1}]$. That is a coin-flip with bias 
+To use Eq.~\eqref{eq:chain_rule} for the bit $x_j$ (starting at $j=1$ up to $j=n$) is to sample from $\Pr[x_j | x_1 \dots x_{j-1}]$. That is a coin flip with bias 
 \begin{equation}
   q_{j}:=\Pr\big[x_{j}=0\mid x_{1}\cdots x_{j-1}\big]
   =\frac{\Pr\big[x_{1}\cdots x_{j-1}0\big]}{\Pr\big[x_{1}\cdots x_{j-1}\big]} .
   \label{eq:res-bias}
 \end{equation}
-The probability to sample a prefix $x_1\dots x_{j}$ is obtained from equation \ref{eq:res-fourier} by summing out all suffix bits $x_{j+1} \dots x_n$:
+The probability to sample a prefix $x_1\dots x_{j}$ is obtained from Eq.~\eqref{eq:res-fourier} by summing out all suffix bits $x_{j+1} \dots x_n$:
 \begin{equation}
   \Pr\big[x_{1}\cdots x_{j}=a\big]
   =2^{\,n-j}\!\!\sum_{v:\ \mathrm{supp}\,v\subseteq\{1,\dots,j\}}\!\!
-  \hat p(v)\,(-1)^{v\cdot(a,\vec 0)},
+  \hat p(v)\,(-1)^{v\cdot(a,\vec 0)}.
   \label{eq:res-marginal}
 \end{equation}
 
@@ -825,8 +797,8 @@ Given the list of the $N$ labels, the sampler reads:
   $\hat p(v)$ by Eq.~\eqref{eq:res-Q}. Set
   $s_{v}=1$ and $\Pi_{0}=1$.
 \item For $j=1,\dots,n$: compute $\Pi^{(0)}=2^{\,n-j}\sum_{v}\hat p(v)\,s_{v}$ over the
-  $v$ with $\mathrm{supp}\,v\subseteq\{1,\dots,j\}$ as in Eq.~\ref{eq:res-marginal}; draw $x_{j}=0$ with probability
-  $q_{j}=\Pi^{(0)}/\Pi_{j-1}$ as in equation \ref{eq:res-bias} and $x_{j}=1$ otherwise; set $\Pi_{j}=\Pi^{(0)}$ if
+  $v$ with $\mathrm{supp}\,v\subseteq\{1,\dots,j\}$ as in Eq.~\eqref{eq:res-marginal}; draw $x_{j}=0$ with probability
+  $q_{j}=\Pi^{(0)}/\Pi_{j-1}$ as in Eq.~\eqref{eq:res-bias} and $x_{j}=1$ otherwise; set $\Pi_{j}=\Pi^{(0)}$ if
   $x_{j}=0$ and $\Pi_{j}=\Pi_{j-1}(1-q_{j})$ if $x_{j}=1$; if $x_{j}=1$, reverse the
   sign $s_{v}$ of every $v$ with $v_{j}=1$, since the phase now includes a $(-1)^{v_j x_j}=-1$ factor.
 \item Return $x=(x_{1},\dots,x_{n})$.
@@ -864,7 +836,7 @@ blocks, give the small-component class, and blocks of one term give the
 predecessor-uniform class.}
 \end{figure}
 
-HDQI and the classical algorithm both need the pilot state: HDQI through a polynomial circuit that prepares it, Assumption~\ref{as:1}, and the classical algorithm through a description that supports the operations of condition \ref{hyp:H1C}. A matrix product state (MPS) of polynomial bond dimension provides both (Sec.~\ref{sec:hyp-access}). In this section we use the duality of Sec.~\ref{sec:duality} to find a class of Hamiltonians whose pilot is an MPS. Two classes of Hamiltonians are known to satisfy
+HDQI and the classical algorithm both need the pilot state: HDQI through a polynomial circuit that prepares it, Assumption~\ref{as:1}, and the classical algorithm through a description that supports the operations of Condition~\ref{hyp:H1C}. A matrix product state (MPS) of polynomial bond dimension provides both (Sec.~\ref{sec:hyp-access}). In this section we use the duality of Sec.~\ref{sec:duality} to find a class of Hamiltonians whose pilot state is an MPS. Two classes of Hamiltonians are known to satisfy
 Assumption~\ref{as:1}~\cite{schmidhuber2025hamiltonian,wocjan2026factorization}, and
 both have a matrix-product pilot state. Our class contains both, and so enlarges the set
 of Hamiltonians that satisfy HDQI's Assumption~\ref{as:1}.
@@ -872,7 +844,7 @@ of Hamiltonians that satisfy HDQI's Assumption~\ref{as:1}.
 A pilot state is a matrix product state of bond dimension $D$ exactly when the Schmidt rank of
 $\mathcal{P}_{\ell}(\hat H)\ket{\vec 0}$ is at most $D$ at every cut, for every polynomial $\mathcal{P}_{\ell}$ of degree at most $\ell$. Under that bound, $\ell$ rounds of applying the matrix product operator of $\hat H$, of bond dimension $\chi$, each followed by an exact  compression, return the pilot state in $O\big(\ell m(D\chi)^{3}\big)$ operations.
 
-The two classes known previously are Hamiltonians with sparse anticommutation graphs ~\cite{schmidhuber2025hamiltonian,bu2026hamiltonian} and Predecessor-Uniform (PU) Hamiltonians ~\cite{wocjan2026factorization}. The anticommutation graph of $H$ is defined to have one vertex per term and an edge for each
+The two classes known previously are Hamiltonians with sparse anticommutation graphs ~\cite{schmidhuber2025hamiltonian,bu2026hamiltonian} and predecessor-uniform (PU) Hamiltonians ~\cite{wocjan2026factorization}. The anticommutation graph of $H$ is defined to have one vertex per term and an edge for each
 anticommuting pair. If the connected components of this graph
 have at most $\mathcal M$ vertices, $\hat H$ splits into commuting blocks, and the pilot state has bond dimension $\ell+1$
 on blocks of local dimension at most
@@ -922,9 +894,9 @@ induction on $k$, the vector $\hat H^{k}\ket{\vec 0}$ keeps this form,
 \end{align}
 with $\ket{R_{0,0}}=\ket{\vec 0_{>p}}$ and $\ket{R_{k,-1}}=0$. For a polynomial
 $\mathcal{P}_{\ell}$ of degree at most $\ell$, the vector $\mathcal{P}_{\ell}(\hat H)\ket{\vec 0}$ is then
-a sum of at most $\ell+1$ products across the line since with $\ket{L_\mu}=\hat H_{\le p}^{\mu}|0_{\leq p}\rangle$,
+a sum of at most $\ell+1$ products across the line, since, with $\ket{L_\mu}=\hat H_{\le p}^{\mu}|0_{\leq p}\rangle$,
 \begin{equation}
-    \sum_{k=0}^{\ell}a_k\sum_{\mu=0}^{k}\ket{L_\mu}\otimes \ket{R_{k,\mu}}=\sum_{\mu=0}^{\ell}\ket{L_\mu}\otimes\Big(\sum_{k=\mu}^{\ell}a_k\,\ket{R_{k,\mu}}\Big)
+    \sum_{k=0}^{\ell}a_k\sum_{\mu=0}^{k}\ket{L_\mu}\otimes \ket{R_{k,\mu}}=\sum_{\mu=0}^{\ell}\ket{L_\mu}\otimes\Big(\sum_{k=\mu}^{\ell}a_k\,\ket{R_{k,\mu}}\Big),
 \end{equation}
 which bounds its Schmidt rank by
 $\ell+1$; the $p$ qubits left of the line bound it by $2^{p}$.
@@ -942,50 +914,32 @@ between components, where every row below is empty left of the line. The block c
 therefore contains both the predecessor-uniform class and the small-component class.
 
 \section{Conclusions} \label{sec:conclusions}
-On the register that holds its pilot state, a Pauli Hamiltonian $H$ acts as
-the $m$-term Pauli operator $\hat H$, $HV=V\hat H$, and the pilot state is
-$\mathcal{P}_{\ell}(\hat H)\ket{\vec 0}$. Under conditions on the code distance $d$,
-normalizations, expectation values and overlaps of the output of HDQI are
-therefore inner products on $m$ qubits. When the pilot state has a classical
-description, the partition function follows from its norm under $d>2\ell$, the
-condition under which HDQI prepares its state. A Pauli expectation value that
-is a known product of $\kappa$ terms follows under $d>2\ell+\kappa$; for fixed
-$\kappa$ and large $d$ a classical computation is comparable to a quantum computation, see Fig~\ref{fig:frontier}.
+On the register that holds its pilot state, a Pauli Hamiltonian $H$ acts as the $m$-term Pauli operator $\hat H$, $HV=V\hat H$, and the pilot state is $\mathcal{P}_{\ell}(\hat H)\ket{\vec 0}$. Under conditions on the code distance $d$, normalizations, expectation values and overlaps of the output of HDQI are therefore inner products on $m$ qubits. When the pilot state has a classical description, the partition function follows from its norm under $d>2\ell$, the condition under which HDQI prepares its state. A Pauli expectation value of a known product of $\kappa$ terms follows under $d>2\ell+\kappa$; for fixed
+$\kappa$ and large $d$ a classical computation is comparable to a quantum computation, see Fig.~\ref{fig:frontier}.
 
-We have provided a classical algorithm that samples bit strings $x$ one bit at a time, each with
-probability $p(x)=\bra{x}\rho_{\mathcal{P}_{\ell}}\ket{x}$. Its cost is polynomial when
-polynomially many ordered products of Hamiltonian terms are diagonal. For
-diagonal Hamiltonians and for the ring of Fig.~\ref{fig:frontier}(c) the cost
-grows exponentially once $\ell$ grows with $m$; for
-$\sum_{i}X_{i}X_{i+1}$ with $Z$ fields on $O(\log n)$ sites it is polynomial.
+We have provided a classical algorithm that samples bit strings $x$ one bit at a time, each with probability $p(x)=\bra{x}\rho_{\mathcal{P}_{\ell}}\ket{x}$. Its cost is polynomial when polynomially many ordered products of Hamiltonian terms are diagonal. We give an example to such Hamiltonian inn App.~\ref{app:FA}.
 
-Finally, we defined a new class of Hamiltonians with an MPS pilot state; Hamiltonians with terms that can be grouped into consecutive blocks such that
-each term anticommutes with all terms of the earlier blocks or with none of
-them, while inside a block the anticommutation is arbitrary. Such Hamiltonians
-have pilot states that are MPS of bond dimension $\ell+1$,
-and they include the Hamiltonians with predecessor-uniform orderings, blocks of
-one term, and those with small connected components, blocks without
-anticommutation between them. For blocks of $O(\log m)$ terms the class
-enlarges the set of Hamiltonians that satisfy HDQI's Assumption~\ref{as:1}.
+Finally, we defined a new class of Hamiltonians with an MPS pilot state: Hamiltonians with terms that can be grouped into consecutive blocks such that each term anticommutes with all terms of the earlier blocks or with none of them, while inside a block the anticommutation is arbitrary. Such Hamiltonians have pilot states that are MPS of bond dimension $\ell+1$, and they include the Hamiltonians with predecessor-uniform orderings, blocks of one term; and those with small connected components, blocks without anticommutation between them. For blocks of $O(\log m)$ terms the class enlarges the set of Hamiltonians that satisfy HDQI's Assumption~\ref{as:1}.
+
 Because the classical algorithm then has access to the same pilot state, HDQI applies beyond the reach of our classical algorithm in three respects:
 
 \emph{Access.} Pilot states preparable by a polynomial circuit,
 Assumption~\ref{as:1}, that admit no classical description supporting the four operations of Sec.~\ref{sec:hyp-access}, even approximately. No Hamiltonian is known today that admits a preparable and not approximable pilot state. For $d=\infty$, approximating the norm of the thermal pilot state is NP-hard at $\beta=\Theta(\Delta^{-1/2})$ \cite{hastings2026complexity}, with $\Delta$ the degree of the anticommutation graph.
 
-\emph{Code Distance.} Hamiltonians with $2\ell<d\le2\ell+\kappa$, for an observable that is a linear combination of known products of $\kappa$ Hamiltonian terms, satisfy the conditions of HDQI and fall outside our classical algorithm. When no decomposition into terms is known, the code distances $2\ell<d\le4\ell$ lie outside the reach of our classical algorithm with an ordinary decoder. A list decoder (App.~\ref{app:list-decoder}) reaches them at a cost that grows with the number of labels it returns; we leave the quantification of this cost, and the identification of Hamiltonians for which it is polynomial, to future work. A similar statement holds for bit-string sampling with the distances $2\ell<d\le2\ell+w_X$. On Gibbs states, an observable that is a known product of $\kappa$ Hamiltonian terms costs a fixed surplus $\kappa$ in code distance, so at large $d$ the classical algorithm reaches the inverse temperature $\beta\approx d/(2.24K)$ that HDQI reaches. Without a known decomposition it needs $d>4\ell$ with an ordinary decoder and reaches half of that inverse temperature [Fig.~\ref{fig:frontier}(c)]. These ranges assume the symmetric split of the Gibbs weight. For thermal states, an asymmetric split (Sec.~\ref{sec:res-thermo}) enables a code distance lower by a term logarithmic in the accuracy, and multiplies the error of approximate access by a factor that grows exponentially with $n$ at fixed $\beta>0$.
+\emph{Code distance.} Hamiltonians with $2\ell<d\le2\ell+\kappa$, for an observable that is a linear combination of known products of $\kappa$ Hamiltonian terms, satisfy the conditions of HDQI and fall outside our classical algorithm. When no decomposition into terms is known, the code distances $2\ell<d\le4\ell$ lie outside the reach of our classical algorithm with an ordinary decoder. A list decoder (App.~\ref{app:list-decoder}) reaches them at a cost that grows with the number of labels it returns; we leave the quantification of this cost, and the identification of Hamiltonians for which it is polynomial, to future work. A similar statement holds for bit-string sampling with the distances $2\ell<d\le2\ell+w_X$. On Gibbs states, an observable that is a known product of $\kappa$ Hamiltonian terms costs a fixed surplus $\kappa$ in code distance, so at large $d$ the classical algorithm reaches the inverse temperature $\beta\approx d/(2.24K)$ that HDQI reaches. Without a known decomposition it needs $d>4\ell$ with an ordinary decoder and reaches half of that inverse temperature [Fig.~\ref{fig:frontier}(c)]. These ranges assume the symmetric split of the Gibbs weight. For thermal states, an asymmetric split (Sec.~\ref{sec:res-thermo}) enables a code distance lower by a term logarithmic in the accuracy, and multiplies the error of approximate access by a factor that grows exponentially with $n$ at fixed $\beta>0$.
 
-\emph{Output.} Our classical algorithm cannot generate eigenstates of a non-commuting Hamiltonian, since they have no efficient classical description in general. It cannot reach observables with $2^{\Omega(n)}$ Pauli terms, since it evaluates one Pauli term at a time. It cannot sample bit-strings outside the conditions of Sec.~\ref{sec:res-records} or, at finite $d$, correlators at long times. We make no hardness claim in either direction.
+\emph{Output.} Our classical algorithm cannot generate eigenstates of a non-commuting Hamiltonian, since they have no efficient classical description in general. It cannot reach observables with $2^{\Omega(n)}$ Pauli terms, since it evaluates one Pauli term at a time. It cannot sample bit strings outside the conditions of Sec.~\ref{sec:res-records} or compute, at finite $d$, correlators at long times. We make no hardness claim in either direction.
 
 \section*{Data availability}
 The code and data that reproduce Figs.~\ref{fig:frontier} and~\ref{fig:FA}, together with an agent-readable version of this paper following the Agentic Publication Protocol~\cite{lu2026agentic}, are available in Ref.~\cite{carmel2026repo}.
 
 \begin{acknowledgments}
 Claude Opus~5 and Claude Opus~5.5 (Anthropic) were used to assist in
-developing the mathematical formulations, in writing code, and in revising the manuscript for clarity. The authors independently verified every result, and take full
-responsibility for the content of this paper.
+developing the mathematical formulations, in writing code, and in revising the manuscript for clarity. The authors independently verified every result and take full
+responsibility for the content of this paper. NL acknowledges support from ISF-MAFAT Quantum Science and Technology Grant no. 2478/24.
 \end{acknowledgments}
 \textit{Note added.} While this manuscript was in preparation, three works arrived
-independently at the same duality of Eq.\ref{eq:gen-lift} \cite{shang2026homomorphic,hastings2026complexity,ShangWangStilckFranca2026}.
+independently at the same duality of Eq.~\eqref{eq:gen-lift} \cite{shang2026homomorphic,hastings2026complexity,ShangWangStilckFranca2026}.
 
 \input{appendix_FA_short}
 
@@ -998,7 +952,5 @@ independently at the same duality of Eq.\ref{eq:gen-lift} \cite{shang2026homomor
 \bibliography{bibliography}
 
 \clearpage
-
-
 
 \end{document}

@@ -6,7 +6,7 @@ Source of truth for how each figure and table of the paper (`paper/main.tex`) is
 
 | Figure / table | Paper artifact | Script | Inputs | Generated output | Status | Notes |
 |---|---|---|---|---|---|---|
-| Fig. 1 (`fig:frontier`) | `paper/figs/frontier_wide_corr_optF.pdf` | `fig01_frontier.py` | `data/fig01_frontier.npz`, `reach.py` | `generated/fig01_frontier.pdf`, `.png` | `reproduced` | Pixel-identical to the paper figure at 600 dpi with the environment of `environment/README.md` and TeX text (about 10 s). `--notex` runs without LaTeX; only the fonts differ. Panels (a)–(c) are read from the data file; panel (d) is computed by the script from `table_betaK_max` and `reach.l_t`. |
+| Fig. 1 (`fig:frontier`) | `paper/figs/frontier_wide_corr_optF.pdf` | `fig01_frontier.py` | `data/fig01_frontier.npz`, `reach.py` | `generated/fig01_frontier.pdf`, `.png` | `reproduced` | Pixel-identical to the paper figure at 600 dpi when run with Matplotlib 3.10.0, the version that drew the paper figure; with the pinned 3.11.2 the curves are identical and text sits up to a few pixels differently (about 10 s). TeX text is used when LaTeX is installed. `--notex` runs without LaTeX; only the fonts differ. Panels (a)–(c) are read from the data file; panel (d) is computed by the script from `table_betaK_max` and `reach.l_t`. |
 | Fig. 2 (`fig:source`) | `paper/figs/generator_ladder.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. The PDF in `paper/figs/` is the artifact. |
 | Fig. 3 (`fig:strings`) | `paper/figs/string_regimes.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. |
 | Fig. 4 (`fig:blocks`) | `paper/figs/fig4_blocks.pdf` | none | — | — | `manual-only` | Schematic diagram; no data or computation. |

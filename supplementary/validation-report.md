@@ -18,7 +18,7 @@ APP process record (`validate-publication --stage full`, protocol 1.1.0), 2026-1
 | Command | Result |
 |---|---|
 | `python3 -m venv .venv && .venv/bin/pip install -r environment/requirements.txt` | passed (Python 3.13; NumPy 2.5.3, SciPy 1.18.1, Matplotlib 3.11.2) |
-| `.venv/bin/python code/figure-reproduction/fig01_frontier.py` | passed, about 10–15 s; output pixel-identical to `paper/figs/frontier_wide_corr_optF.pdf` at 600 dpi |
+| `.venv/bin/python code/figure-reproduction/fig01_frontier.py` | passed, about 10–15 s; with Matplotlib 3.10.0 (which drew the paper figure) output pixel-identical to `paper/figs/frontier_wide_corr_optF.pdf` at 600 dpi; with the pinned 3.11.2 identical curves, text placement differs by a few pixels |
 | `.venv/bin/python code/figure-reproduction/fig01_frontier.py --notex` | passed (fonts differ, as documented) |
 | `.venv/bin/python code/figure-reproduction/fig01_check_data.py` | passed, 17/17 `[ok]`, 2 min 52 s |
 | `.venv/bin/python code/figure-reproduction/fig05_family_FA.py` | passed, about 2 s; output pixel-identical to `paper/figs/fig_FA_short.pdf` at 600 dpi |
@@ -27,7 +27,7 @@ APP process record (`validate-publication --stage full`, protocol 1.1.0), 2026-1
 | shell code blocks of `README.md` and `environment/README.md` | parse (`bash -n`) |
 
 **Paper source**
-- `paper/main.tex` and the three appendix files are the authors' manuscript of 2026-12-01 with every LaTeX comment removed (only line-end `%` characters after four `\caption{\label{...}` lines remain, with no text). `paper/bibliography.bib` holds the 49 cited entries. The compiled PDF is pixel-identical, page by page (17/17), to the PDF compiled from the authors' own files, and the bibliography output (`.bbl`) is identical.
+- `paper/main.tex` and the three appendix files are the authors' manuscript of 2026-12-01 with every LaTeX comment removed (only line-end `%` characters after four `\caption{\label{...}` lines remain, with no text). `paper/bibliography.bib` holds the 54 cited entries. The compiled PDF is pixel-identical, page by page (17/17), to the PDF compiled from the authors' own files, and the bibliography output (`.bbl`) is identical.
 - The Data availability statement cites this repository at its release URL, `https://github.com/nadavcarmeltechnion/classical_reach_pilot_HDQI/releases/tag/v1.0.0` (`carmel2026repo`), and the protocol paper (`lu2026agentic`). The URL resolves only after the public release of `v1.0.0`.
 
 **Factual consistency (`AGENTS.md`, `README.md`, the folder READMEs against `paper/main.tex`)**
@@ -43,6 +43,8 @@ APP process record (`validate-publication --stage full`, protocol 1.1.0), 2026-1
 
 **Reader-agent usability**
 - `supplementary/paper-agent-test.md` (2026-12-01): a fresh agent session, started in a snapshot of this repository, answered seven reader questions from repository files only, including one on Appendices B and C. It identified the ground truth, traced the $d>2\ell+\kappa$ condition and the $d=\infty$ case through Secs. IV B and V A, ran both claim checkers (17/17 and 8/8), regenerated Fig. 1 pixel-identically, found the Fig. 5(d) label offset fixed after the test, and rebuilt the paper (17 pages, text identical to `paper/main.pdf`).
+
+**Revision of 2026-12-01, evening.** New title, abstract and introduction, editorial changes elsewhere, and Fig. 1(c) without the words "exact access" (redrawn by the authors with Matplotlib 3.10.0). `fig01_frontier.py` changed accordingly; claims in `AGENTS.md` unchanged apart from the title. Staged paper: 17 pages, pixel-identical 17/17, 54 cited entries.
 
 **Revision of 2026-12-01.** Appendices B (`app:list-decoder`) and C (`app:split`) and the new paragraphs of Sec. V A (Eqs. (res-degree), (res-split), (res-reach-asym)) were added; the MPO comparison was removed from Appendix A and Fig. 5(d), and with it `family_FA/mpo.py`, `family_FA/mpo_tv.py` and `data/family_FA/bench3B.jsonl`, `bench3C.jsonl`, `mpo_tv.jsonl`. `fig05_check_claims.py` passes 8/8. `supplementary/paper-agent-test.md` records the test rerun on the final text.
 
